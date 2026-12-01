@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://lgxkej68xfok"]
+
+[ext_resource type="Texture2D" uid="uid://ct534dosr38we" path="res://art/charcterfire.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://c7dpepkila3vc" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://c5d5qadrlkogi" path="res://art/characterair.png" id="2_fjrip"]
+[ext_resource type="Script" uid="uid://gq0x618a28fr" path="res://scripts/node_pool.gd" id="3_qhqgy"]
+[ext_resource type="Script" uid="uid://kkkpfbo0u8r4" path="res://scripts/character.gd" id="3_qlg0r"]
+[ext_resource type="PackedScene" uid="uid://cou4u2nxsceuh" path="res://scenes/bullet.tscn" id="4_dqkch"]
+[ext_resource type="Texture2D" uid="uid://cfdk658vvgf6u" path="res://art/characterwater.png" id="5_smehm"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bhunq"]
+radius = 9.0
+height = 22.0
+
+[node name="Player" type="CharacterBody2D" unique_id=938015686]
+script = ExtResource("1_g2els")
+max_speed = null
+acceleration = null
+braking = null
+shoot_rate = null
+
+[node name="SpriteAir" type="Sprite2D" parent="." unique_id=1096767124 node_paths=PackedStringArray("bullet_pool")]
+position = Vector2(0, 32)
+texture = ExtResource("2_fjrip")
+offset = Vector2(0, -32)
+script = ExtResource("3_qlg0r")
+bullet_pool = NodePath("../AirBulletPool")
+
+[node name="SpriteFire" type="Sprite2D" parent="." unique_id=1135231224 node_paths=PackedStringArray("bullet_pool")]
+position = Vector2(0, 32)
+texture = ExtResource("1_3vyb7")
+offset = Vector2(0, -32)
+script = ExtResource("3_qlg0r")
+bullet_pool = NodePath("../FireBulletPool")
+shoot_rate = 0.5
+
+[node name="SpriteWater" type="Sprite2D" parent="." unique_id=823706045 node_paths=PackedStringArray("bullet_pool")]
+position = Vector2(0, 32)
+texture = ExtResource("5_smehm")
+offset = Vector2(0, -32)
+script = ExtResource("3_qlg0r")
+bullet_pool = NodePath("../WaterBulletPool")
+shoot_rate = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2048789237]
+position = Vector2(0, 21)
+shape = SubResource("CapsuleShape2D_bhunq")
+
+[node name="Muzzle" type="Node2D" parent="." unique_id=1969849924]
+position = Vector2(0, -9)
+
+[node name="FireBulletPool" type="Node" parent="." unique_id=1613794486]
+script = ExtResource("3_qhqgy")
+node_scene = ExtResource("4_dqkch")
+
+[node name="WaterBulletPool" type="Node" parent="." unique_id=850325674]
+script = ExtResource("3_qhqgy")
+node_scene = ExtResource("4_dqkch")
+
+[node name="AirBulletPool" type="Node" parent="." unique_id=1526325003]
+script = ExtResource("3_qhqgy")
+node_scene = ExtResource("4_dqkch")
