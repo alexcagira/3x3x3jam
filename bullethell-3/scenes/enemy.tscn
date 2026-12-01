@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://h4vha73kt2g8"]
+
+[ext_resource type="Texture2D" uid="uid://c88jsv7x3tca1" path="res://art/Sprite-enemy.png" id="1_7p1mj"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_md0e3"]
+radius = 9.0
+height = 22.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
+radius = 362.01242
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_riqys"]
+radius = 300.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m7ahb"]
+radius = 350.0
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1525576307]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2987202]
+texture = ExtResource("1_7p1mj")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=502317346]
+position = Vector2(0, 21)
+shape = SubResource("CapsuleShape2D_md0e3")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1250179387]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=195182821]
+shape = SubResource("CircleShape2D_bhunq")
+
+[node name="enterarea" type="Area2D" parent="." unique_id=1650446205]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enterarea" unique_id=1240629674]
+shape = SubResource("CircleShape2D_riqys")
+
+[node name="exitarea" type="Area2D" parent="." unique_id=24198072]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="exitarea" unique_id=2075721137]
+shape = SubResource("CircleShape2D_m7ahb")
