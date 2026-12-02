@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://buvrov7kitn5u"
+path="res://.godot/imported/airstaff attack 2.mp3-8b314fa06575f724a7b86a328a93c143.mp3str"
+
+[deps]
+
+source_file="res://audio/airstaff attack 2.mp3"
+dest_files=["res://.godot/imported/airstaff attack 2.mp3-8b314fa06575f724a7b86a328a93c143.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

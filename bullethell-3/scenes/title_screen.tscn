@@ -1,0 +1,212 @@
+[gd_scene format=3 uid="uid://cilww2t1qmtom"]
+
+[ext_resource type="Texture2D" uid="uid://pbl4t4000xcs" path="res://art/healthorbfull.png" id="1_fgkus"]
+[ext_resource type="Script" uid="uid://yl3w4vfad55l" path="res://scripts/title_screen.gd" id="1_sa3yf"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_sa3yf"]
+load_path = "res://.godot/imported/healthorbfull.png-6fc307e09d99d03dd615f0996e95a663.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sa3yf"]
+atlas = SubResource("CompressedTexture2D_sa3yf")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s4lrb"]
+atlas = ExtResource("1_fgkus")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhunq"]
+atlas = ExtResource("1_fgkus")
+region = Rect2(0, 0, 16, 16)
+
+[node name="TitleScreen" type="Control" unique_id=776526723]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sa3yf")
+
+[node name="Background" type="ColorRect" parent="." unique_id=345289926]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.19076231, 0.19076234, 0.19076231, 1)
+
+[node name="Title" type="Label" parent="." unique_id=753734379]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 762.0
+offset_top = 205.0
+offset_right = 1238.0
+offset_bottom = 356.0
+theme_override_font_sizes/font_size = 110
+text = "MONK3X"
+horizontal_alignment = 1
+
+[node name="MainMenu" type="VBoxContainer" parent="." unique_id=633725315]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 822.0
+offset_top = 405.0
+offset_right = -678.0
+offset_bottom = -427.0
+
+[node name="StartButton" type="Button" parent="MainMenu" unique_id=653670534]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Start"
+
+[node name="StoryButton" type="Button" parent="MainMenu" unique_id=1423283318]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Story"
+
+[node name="HowToPlayButton" type="Button" parent="MainMenu" unique_id=1577518180]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "How to play (orbs)"
+
+[node name="AudioSettings" type="HBoxContainer" parent="." unique_id=528922207]
+layout_mode = 0
+offset_left = 1749.0
+offset_top = 10.0
+offset_right = 1904.0
+offset_bottom = 50.0
+
+[node name="Volume" type="Label" parent="AudioSettings" unique_id=606618903]
+layout_mode = 2
+
+[node name="VolumeSlider" type="HSlider" parent="AudioSettings" unique_id=432959045]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 40)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="StoryPanel" type="PanelContainer" parent="." unique_id=379852719]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="MarginContainer" type="MarginContainer" parent="StoryPanel" unique_id=1431123623]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="StoryPanel/MarginContainer" unique_id=39233885]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="StoryTitle" type="Label" parent="StoryPanel/MarginContainer/VBoxContainer" unique_id=1442197842]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "STORY"
+horizontal_alignment = 1
+
+[node name="StoryText" type="Label" parent="StoryPanel/MarginContainer/VBoxContainer" unique_id=815980587]
+layout_mode = 2
+text = "This is the story for the game bla bla."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="StoryBackButton" type="Button" parent="StoryPanel/MarginContainer/VBoxContainer" unique_id=411811226]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"
+
+[node name="HowToPlayPanel" type="PanelContainer" parent="." unique_id=328547679]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 1.0
+offset_top = -4.0
+offset_right = 1921.0
+offset_bottom = 1076.0
+
+[node name="MarginContainer" type="MarginContainer" parent="HowToPlayPanel" unique_id=126446062]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HowToPlayPanel/MarginContainer" unique_id=128809331]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="PlayTitle" type="Label" parent="HowToPlayPanel/MarginContainer/VBoxContainer" unique_id=536319333]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "HOW TO PLAY TITLE"
+horizontal_alignment = 1
+
+[node name="HowToPlayOrbs" type="HBoxContainer" parent="HowToPlayPanel/MarginContainer/VBoxContainer" unique_id=2080332212]
+layout_mode = 2
+alignment = 1
+
+[node name="WaterContainer" type="VBoxContainer" parent="HowToPlayPanel/MarginContainer/VBoxContainer/HowToPlayOrbs" unique_id=361240590]
+layout_mode = 2
+
+[node name="WaterTexture" type="TextureRect" parent="HowToPlayPanel/MarginContainer/VBoxContainer/HowToPlayOrbs/WaterContainer" unique_id=1454934953]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture = SubResource("AtlasTexture_sa3yf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WaterTitle" type="Label" parent="HowToPlayPanel/MarginContainer/VBoxContainer/HowToPlayOrbs/WaterContainer" unique_id=824134688]
+layout_mode = 2
+text = "WATER ORB"
+
+[node name="FireContainer" type="VBoxContainer" parent="HowToPlayPanel/MarginContainer/VBoxContainer/HowToPlayOrbs" unique_id=195417832]
+layout_mode = 2
+
+[node name="FireTexture" type="TextureRect" parent="HowToPlayPanel/MarginContainer/VBoxContainer/HowToPlayOrbs/FireContainer" unique_id=978504397]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture = SubResource("AtlasTexture_s4lrb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FireTitle" type="Label" parent="HowToPlayPanel/MarginContainer/VBoxContainer/HowToPlayOrbs/FireContainer" unique_id=2066279440]
+layout_mode = 2
+text = "FIRE ORB"
+
+[node name="AirContainer" type="VBoxContainer" parent="HowToPlayPanel/MarginContainer/VBoxContainer/HowToPlayOrbs" unique_id=2061639777]
+layout_mode = 2
+
+[node name="AirTexture" type="TextureRect" parent="HowToPlayPanel/MarginContainer/VBoxContainer/HowToPlayOrbs/AirContainer" unique_id=657856837]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture = SubResource("AtlasTexture_bhunq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AirTitle" type="Label" parent="HowToPlayPanel/MarginContainer/VBoxContainer/HowToPlayOrbs/AirContainer" unique_id=1234342146]
+layout_mode = 2
+text = "AIR ORB"
+
+[node name="PlayText" type="Label" parent="HowToPlayPanel/MarginContainer/VBoxContainer" unique_id=1706066590]
+layout_mode = 2
+text = "This is the rules for the game and orbs bla bla."
+autowrap_mode = 3
+
+[node name="PlayBackButton" type="Button" parent="HowToPlayPanel/MarginContainer/VBoxContainer" unique_id=1653340284]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"

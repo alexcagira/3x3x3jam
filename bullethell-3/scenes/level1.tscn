@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://j5gvyxkgcqnt" path="res://art/Sprite-1.png" id="1_wwpf4"]
 [ext_resource type="PackedScene" uid="uid://lgxkej68xfok" path="res://scenes/player.tscn" id="2_m7ahb"]
 [ext_resource type="PackedScene" uid="uid://h4vha73kt2g8" path="res://scenes/enemy.tscn" id="3_dwgg1"]
+[ext_resource type="AudioStream" uid="uid://dbvaq364tf08p" path="res://audio/Monk3X.wav" id="6_6sh32"]
 [ext_resource type="Script" uid="uid://gq0x618a28fr" path="res://scripts/node_pool.gd" id="7_bbk5w"]
 [ext_resource type="PackedScene" uid="uid://bat3metcd2p6e" path="res://scenes/enemy_bullet.tscn" id="8_conm7"]
 
@@ -48,3 +49,6 @@ position = Vector2(852, 288)
 [node name="EnemyBulletPool" type="Node" parent="." unique_id=1298966859 groups=["enemy_bullet_pool"]]
 script = ExtResource("7_bbk5w")
 node_scene = ExtResource("8_conm7")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1626238223]
+stream = ExtResource("6_6sh32")

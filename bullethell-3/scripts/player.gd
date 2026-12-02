@@ -113,6 +113,9 @@ func _shoot ():
 	
 	var bullet = current.bullet_pool.spawn()
 	
+	if current.shoot_sound:
+		current.shoot_sound.play()
+	
 	bullet.global_position = muzzle.global_position
 	
 	var mouse_pos = get_global_mouse_position()
