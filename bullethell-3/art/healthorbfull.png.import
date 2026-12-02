@@ -2,12 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dh37xastk5tfm"
-valid=false
+uid="uid://pbl4t4000xcs"
+path="res://.godot/imported/healthorbfull.png-6fc307e09d99d03dd615f0996e95a663.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
-source_file="res://icon.svg"
+source_file="res://art/healthorbfull.png"
+dest_files=["res://.godot/imported/healthorbfull.png-6fc307e09d99d03dd615f0996e95a663.ctex"]
 
 [params]
 
@@ -34,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

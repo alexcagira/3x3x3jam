@@ -3,7 +3,9 @@ extends CharacterBody2D
 @export var max_speed : float = 100.0
 @export var acceleration : float = 0.2
 @export var braking : float = 0.15
+@export var invincible_time : float = 1.5
 
+var invincible_until : float
 var last_shoot_time : float
 
 #Defined sprite to show at beginning of game.
@@ -38,6 +40,10 @@ func _ready():
 	switch_character($SpriteAir)
 
 func _process(delta):
+	if Time.get_unix_time_from_system() < invincible_until:		modulate.a = 0.4
+	else:
+		modulate.a = 1.0
+
 	if Input.is_action_just_pressed("swap_to_air"):
 		switch_character($SpriteAir)
 	if Input.is_action_just_pressed("swap_to_fire"):
@@ -53,9 +59,47 @@ func _process(delta):
 			
 
 func switch_character(new_character : PlayerCharacter):
+	if new_character.lost:
+		return # an enemy has this element
 	current = new_character
 	for character in characters:
 		character.visible = (character == current)
+		
+	for character in characters:
+		character.visible = (character == current)
+		# Active orb bright, the others faded
+		if character == current:
+			character.ui_orb.modulate.a = 1.0
+		else:
+			character.ui_orb.modulate.a = 0.4
+
+
+
+func hit_by_bullet(bullet):
+	if Time.get_unix_time_from_system() < invincible_until:
+		return
+	if not is_instance_valid(bullet.shooter):
+		return #the enemy that fired is already dead, so can't take the orb
+	invincible_until = Time.get_unix_time_from_system() + invincible_time
+	
+	# The active element is lost and the enemy takes it.
+	current.lost = true
+	current.ui_orb.visible = false
+	bullet.shooter.steal_orb(current)
+	
+	# Switch to an element we still have, if none left, we die.
+	for character in characters:
+		if not character.lost:
+			switch_character(character)
+			return
+	get_tree().reload_current_scene.call_deferred()
+
+
+func recover_element(element : PlayerCharacter):
+	element.lost = false
+	element.ui_orb.visible = true
+
+
 
 #Shooting logic
 func _shoot ():

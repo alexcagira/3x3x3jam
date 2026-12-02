@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bat3metcd2p6e"]
+
+[ext_resource type="PackedScene" uid="uid://cou4u2nxsceuh" path="res://scenes/bullet.tscn" id="1_d2qol"]
+
+[node name="Bullet" unique_id=1138915985 instance=ExtResource("1_d2qol")]
+speed = 120.0
+owner_group = "enemy"

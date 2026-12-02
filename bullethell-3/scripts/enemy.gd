@@ -1,24 +1,75 @@
+class_name Enemy
 extends CharacterBody2D
 
-@onready var player_mode : CharacterBody2D = get_parent().get_node("Player")
+signal killed
 
-@export var max_speed : float = 100.0
-@export var acceleration : float = 0.2
-@export var braking : float = 0.15
+@export var max_speed : float = 60.0
+@export var acceleration : float = 0.1
+@export var keep_distance : float = 80.0
+@export var attack_range : float = 300.0
+@export var shoot_rate : float = 1.0
 
+var stolen : Array[PlayerCharacter] = []
+
+var player : Node2D
+var player_hitbox : Node2D
+var bullet_pool : Node
 var last_shoot_time : float
 
-func _process(delta):
-	current.flip_h = get_global_mouse_position().x > global_position.x
+@onready var health : Health = $Health
+@onready var sprite : Sprite2D = $Sprite2D
+@onready var muzzle : Node2D = $Muzzle
 
+func _ready():
+	player = get_tree().get_first_node_in_group("player")
+	player_hitbox = player.get_node("CollisionShape2D")
+	bullet_pool = get_tree().get_first_node_in_group("enemy_bullet_pool")
+	health.died.connect(_on_died)	
 
 func _physics_process(delta):
-	
-		velocity = velocity.lerp(max_speed, acceleration)
-	#If Enemy changes direction apply the braking effect
-		velocity = velocity.lerp(Vector2.ZERO, braking)
+	if not is_instance_valid(player):
+		return
+	var to_player = player.global_position - global_position
+	var target_velocity = Vector2.ZERO
+	if to_player.length() > keep_distance:
+		target_velocity = to_player.normalized() * max_speed
+	velocity = velocity.lerp(target_velocity, acceleration)
 	move_and_slide()
+
+func _process(delta):
+	if not is_instance_valid(player):
+		return
+	sprite.flip_h = player.global_position.x > global_position.x
+	if global_position.distance_to(player.global_position) < attack_range:
+		if Time.get_unix_time_from_system() - last_shoot_time > shoot_rate:
+			_shoot()
 
 
 func _shoot ():
 	last_shoot_time = Time.get_unix_time_from_system()
+	var bullet = bullet_pool.spawn()
+	bullet.global_position = muzzle.global_position
+	bullet.move_dir = muzzle.global_position.direction_to(player_hitbox.global_position)
+	bullet.shooter = self
+
+func hit_by_bullet(bullet):
+	health.take_damage(bullet.damage)
+
+func steal_orb(element : PlayerCharacter):
+	stolen.append(element)
+	var orb = Sprite2D.new()
+	orb.texture = element.ui_orb.texture
+	add_child(orb)
+	
+	#Starts on the player theb float above the enemy.
+	orb.global_position = player.global_position
+	var above_head = Vector2(0, -76 -18 * (stolen.size() -1))
+	create_tween().tween_property(orb, "position", above_head, 0.4)
+
+func _on_died():
+	#Give back everything lost in game
+	if is_instance_valid(player):
+		for element in stolen:
+			player.recover_element(element)
+	killed.emit()
+	queue_free()

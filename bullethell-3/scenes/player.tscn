@@ -7,38 +7,51 @@
 [ext_resource type="Script" uid="uid://kkkpfbo0u8r4" path="res://scripts/character.gd" id="3_qlg0r"]
 [ext_resource type="PackedScene" uid="uid://cou4u2nxsceuh" path="res://scenes/bullet.tscn" id="4_dqkch"]
 [ext_resource type="Texture2D" uid="uid://cfdk658vvgf6u" path="res://art/characterwater.png" id="5_smehm"]
+[ext_resource type="Texture2D" uid="uid://cyg2xatqvioub" path="res://art/healthorbempty.png" id="9_d2wvv"]
+[ext_resource type="Texture2D" uid="uid://pbl4t4000xcs" path="res://art/healthorbfull.png" id="10_3v2ag"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bhunq"]
 radius = 9.0
 height = 22.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_yf5fn"]
+atlas = ExtResource("10_3v2ag")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_57qmd"]
+atlas = ExtResource("10_3v2ag")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g4v7s"]
+atlas = ExtResource("10_3v2ag")
+region = Rect2(0, 0, 16, 16)
+
 [node name="Player" type="CharacterBody2D" unique_id=938015686]
 script = ExtResource("1_g2els")
-max_speed = null
-acceleration = null
-braking = null
-shoot_rate = null
 
-[node name="SpriteAir" type="Sprite2D" parent="." unique_id=1096767124 node_paths=PackedStringArray("bullet_pool")]
+[node name="SpriteAir" type="Sprite2D" parent="." unique_id=1096767124 node_paths=PackedStringArray("ui_orb", "bullet_pool")]
 position = Vector2(0, 32)
 texture = ExtResource("2_fjrip")
 offset = Vector2(0, -32)
 script = ExtResource("3_qlg0r")
+ui_orb = NodePath("../CanvasLayer/HealthOrbs/AirOrb")
 bullet_pool = NodePath("../AirBulletPool")
 
-[node name="SpriteFire" type="Sprite2D" parent="." unique_id=1135231224 node_paths=PackedStringArray("bullet_pool")]
+[node name="SpriteFire" type="Sprite2D" parent="." unique_id=1135231224 node_paths=PackedStringArray("ui_orb", "bullet_pool")]
 position = Vector2(0, 32)
 texture = ExtResource("1_3vyb7")
 offset = Vector2(0, -32)
 script = ExtResource("3_qlg0r")
+ui_orb = NodePath("../CanvasLayer/HealthOrbs/FireOrb")
 bullet_pool = NodePath("../FireBulletPool")
 shoot_rate = 0.5
 
-[node name="SpriteWater" type="Sprite2D" parent="." unique_id=823706045 node_paths=PackedStringArray("bullet_pool")]
+[node name="SpriteWater" type="Sprite2D" parent="." unique_id=823706045 node_paths=PackedStringArray("ui_orb", "bullet_pool")]
 position = Vector2(0, 32)
 texture = ExtResource("5_smehm")
 offset = Vector2(0, -32)
 script = ExtResource("3_qlg0r")
+ui_orb = NodePath("../CanvasLayer/HealthOrbs/WaterOrb")
 bullet_pool = NodePath("../WaterBulletPool")
 shoot_rate = 1.0
 
@@ -60,3 +73,42 @@ node_scene = ExtResource("4_dqkch")
 [node name="AirBulletPool" type="Node" parent="." unique_id=1526325003]
 script = ExtResource("3_qhqgy")
 node_scene = ExtResource("4_dqkch")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1621251478]
+
+[node name="HealthOrbs" type="Control" parent="CanvasLayer" unique_id=1615025033]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 56.0
+offset_bottom = 56.0
+scale = Vector2(4, 4)
+
+[node name="Empty" type="TextureRect" parent="CanvasLayer/HealthOrbs" unique_id=256028209]
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 16.0
+texture = ExtResource("9_d2wvv")
+
+[node name="WaterOrb" type="TextureRect" parent="CanvasLayer/HealthOrbs" unique_id=1697474140]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+texture = SubResource("AtlasTexture_yf5fn")
+
+[node name="FireOrb" type="TextureRect" parent="CanvasLayer/HealthOrbs" unique_id=2116976742]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 0
+offset_left = 16.0
+offset_right = 32.0
+offset_bottom = 16.0
+texture = SubResource("AtlasTexture_57qmd")
+
+[node name="AirOrb" type="TextureRect" parent="CanvasLayer/HealthOrbs" unique_id=307406552]
+layout_mode = 0
+offset_left = 32.0
+offset_right = 48.0
+offset_bottom = 16.0
+texture = SubResource("AtlasTexture_g4v7s")

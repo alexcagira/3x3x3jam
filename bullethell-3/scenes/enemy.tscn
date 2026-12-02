@@ -1,21 +1,14 @@
 [gd_scene format=3 uid="uid://h4vha73kt2g8"]
 
 [ext_resource type="Texture2D" uid="uid://c88jsv7x3tca1" path="res://art/Sprite-enemy.png" id="1_7p1mj"]
+[ext_resource type="Script" uid="uid://bqrtyv432sfol" path="res://scripts/health.gd" id="2_md0e3"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_md0e3"]
 radius = 9.0
 height = 22.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
-radius = 362.01242
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_riqys"]
-radius = 300.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_m7ahb"]
-radius = 350.0
-
 [node name="Enemy" type="CharacterBody2D" unique_id=1525576307]
+motion_mode = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2987202]
 texture = ExtResource("1_7p1mj")
@@ -24,18 +17,16 @@ texture = ExtResource("1_7p1mj")
 position = Vector2(0, 21)
 shape = SubResource("CapsuleShape2D_md0e3")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1250179387]
-visible = false
+[node name="Muzzle" type="Node2D" parent="." unique_id=773298489]
+position = Vector2(0, -12)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=195182821]
-shape = SubResource("CircleShape2D_bhunq")
+[node name="Health" type="Node" parent="." unique_id=1393519547]
+script = ExtResource("2_md0e3")
+max_health = 5
 
-[node name="enterarea" type="Area2D" parent="." unique_id=1650446205]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="enterarea" unique_id=1240629674]
-shape = SubResource("CircleShape2D_riqys")
-
-[node name="exitarea" type="Area2D" parent="." unique_id=24198072]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="exitarea" unique_id=2075721137]
-shape = SubResource("CircleShape2D_m7ahb")
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1578897269]
+offset_left = -34.0
+offset_top = -64.0
+offset_right = 34.0
+offset_bottom = -37.0
+show_percentage = false

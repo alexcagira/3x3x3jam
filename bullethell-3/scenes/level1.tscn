@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://lgxkej68xfok" path="res://scenes/player.tscn" id="2_m7ahb"]
 [ext_resource type="PackedScene" uid="uid://h4vha73kt2g8" path="res://scenes/enemy.tscn" id="3_dwgg1"]
 [ext_resource type="Script" uid="uid://n3al8dfr7r64" path="res://scripts/enemy.gd" id="4_ru4tf"]
-[ext_resource type="Script" uid="uid://bqrtyv432sfol" path="res://scripts/health.gd" id="5_6sh32"]
-[ext_resource type="Script" uid="uid://bohkct83bf0i6" path="res://scripts/ProgressBar.gd" id="6_ejswk"]
+[ext_resource type="Script" uid="uid://gq0x618a28fr" path="res://scripts/node_pool.gd" id="7_bbk5w"]
+[ext_resource type="PackedScene" uid="uid://bat3metcd2p6e" path="res://scenes/enemy_bullet.tscn" id="8_conm7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v38iq"]
 texture = ExtResource("1_wwpf4")
@@ -35,28 +35,18 @@ y_sort_enabled = true
 tile_map_data = PackedByteArray("AAD9//P/AAAAAAAAAAD9//T/AAAAAAAAAAD8//X/AAAAAAAAAAD8//T/AAAAAAAAAAD8//P/AAAAAAAAAAD9//L/AAAAAAAAAAD9//X/AAAAAAAAAAD9//b/AAAAAAAAAAD+//T/AAAAAAAAAAD8//b/AAAAAAAAAAD7//X/AAAAAAAAAAD+/wQAAAAAAAAAAAD+/wUAAAAAAAAAAAADAPj/AAAAAAAAAAADAPn/AAAAAAAAAAACAPf/AAAAAAAAAAA=")
 tile_set = SubResource("TileSet_bhunq")
 
-[node name="Player" parent="." unique_id=938015686 instance=ExtResource("2_m7ahb")]
+[node name="Player" parent="." unique_id=938015686 groups=["player"] instance=ExtResource("2_m7ahb")]
 position = Vector2(977, 496)
 motion_mode = 1
-max_speed = 100.0
-acceleration = 0.2
-braking = 0.15
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=24258132]
 position = Vector2(977, 496)
 zoom = Vector2(2, 2)
 
-[node name="Enemy" parent="." unique_id=1525576307 instance=ExtResource("3_dwgg1")]
+[node name="Enemy" parent="." unique_id=1525576307 groups=["enemy"] instance=ExtResource("3_dwgg1")]
 position = Vector2(673, 427)
 script = ExtResource("4_ru4tf")
-max_speed = null
-acceleration = null
-braking = null
 
-[node name="Health" type="Node" parent="." unique_id=59054500]
-script = ExtResource("5_6sh32")
-
-[node name="HealthOrbs" type="TextureProgressBar" parent="." unique_id=1284103501]
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("6_ejswk")
+[node name="EnemyBulletPool" type="Node" parent="." unique_id=1298966859 groups=["enemy_bullet_pool"]]
+script = ExtResource("7_bbk5w")
+node_scene = ExtResource("8_conm7")
