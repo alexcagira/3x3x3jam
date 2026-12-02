@@ -9,34 +9,57 @@ signal killed
 @export var attack_range : float = 300.0
 @export var shoot_rate : float = 1.0
 
+# Bullet power and effects
+@export_group("Element effects")
+@export var knockback : float = 250.0
+@export var effect_time : float = 3.0
+@export var burn_damange : int = 1
+@export var burn_tick_rate : float = 1.0 
+#Spped while slowed 40% of normal speed
+@export var slow_factor : float = 0.4
+
 var stolen : Array[PlayerCharacter] = []
 
 var player : Node2D
 var player_hitbox : Node2D
 var bullet_pool : Node
 var last_shoot_time : float
+var burn_until : float
+var last_burn_tick : float
+var slow_until : float
 
 @onready var health : Health = $Health
 @onready var sprite : Sprite2D = $Sprite2D
 @onready var muzzle : Node2D = $Muzzle
+@onready var falling : Falling = $Falling
+@onready var burn_icon : TextureRect = $StatusIcons/BurnIcon
+@onready var slow_icon : TextureRect = $StatusIcons/SlowIcon
 
 func _ready():
 	player = get_tree().get_first_node_in_group("player")
 	player_hitbox = player.get_node("CollisionShape2D")
 	bullet_pool = get_tree().get_first_node_in_group("enemy_bullet_pool")
-	health.died.connect(_on_died)	
+	health.died.connect(_on_died)
+	falling.fell.connect(_on_died)
 
 func _physics_process(delta):
+	
 	if not is_instance_valid(player):
 		return
 	var to_player = player.global_position - global_position
+	
+	var speed = max_speed
+	if Time.get_unix_time_from_system() < slow_until:
+		speed = max_speed * slow_factor
+	
 	var target_velocity = Vector2.ZERO
 	if to_player.length() > keep_distance:
-		target_velocity = to_player.normalized() * max_speed
+		target_velocity = to_player.normalized() * speed
 	velocity = velocity.lerp(target_velocity, acceleration)
 	move_and_slide()
 
 func _process(delta):
+	_update_effects()
 	if not is_instance_valid(player):
 		return
 	sprite.flip_h = player.global_position.x > global_position.x
@@ -54,6 +77,17 @@ func _shoot ():
 
 func hit_by_bullet(bullet):
 	health.take_damage(bullet.damage)
+	var now = Time.get_unix_time_from_system()
+	match bullet.element:
+		"Air":
+			velocity += bullet.move_dir * knockback
+		"Fire":
+			if now >= burn_until:
+				last_burn_tick = now #Burn comes one tick after
+			burn_until = now + effect_time
+		"Water":
+			slow_until = now + effect_time
+
 
 func steal_orb(element : PlayerCharacter):
 	stolen.append(element)
@@ -73,3 +107,17 @@ func _on_died():
 			player.recover_element(element)
 	killed.emit()
 	queue_free()
+
+func _update_effects():
+	var now = Time.get_unix_time_from_system()
+	
+	#Burn one tick of damange every burn_tick_rate until burn_until
+	var next_tick = last_burn_tick + burn_tick_rate
+	if now >= next_tick and next_tick <= burn_until:
+		last_burn_tick = next_tick
+		health.take_damage(burn_damange)
+	
+	#Visibility toggle for icons effects next to the healthbar
+	burn_icon.visible = now < burn_until
+	slow_icon.visible = now < slow_until
+	

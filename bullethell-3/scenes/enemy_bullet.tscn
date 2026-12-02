@@ -5,3 +5,4 @@
 [node name="Bullet" unique_id=1138915985 instance=ExtResource("1_d2qol")]
 speed = 120.0
 owner_group = "enemy"
+element = "None"

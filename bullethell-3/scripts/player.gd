@@ -10,6 +10,7 @@ var last_shoot_time : float
 
 #Defined sprite to show at beginning of game.
 @onready var muzzle = $Muzzle
+@onready var falling : Falling = $Falling
 
 #Character swap.
 var characters : Array[PlayerCharacter] = []
@@ -38,6 +39,11 @@ func _ready():
 		if child is PlayerCharacter:
 			characters.append(child)
 	switch_character($SpriteAir)
+	falling.fell.connect(_on_fell)
+
+func _on_fell():
+	falling.respawn()
+	invincible_until = Time.get_unix_time_from_system() + invincible_time
 
 func _process(delta):
 	if Time.get_unix_time_from_system() < invincible_until:		modulate.a = 0.4

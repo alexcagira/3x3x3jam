@@ -1,14 +1,22 @@
 [gd_scene format=3 uid="uid://h4vha73kt2g8"]
 
 [ext_resource type="Texture2D" uid="uid://c88jsv7x3tca1" path="res://art/Sprite-enemy.png" id="1_7p1mj"]
+[ext_resource type="Script" uid="uid://n3al8dfr7r64" path="res://scripts/enemy.gd" id="1_ipns3"]
 [ext_resource type="Script" uid="uid://bqrtyv432sfol" path="res://scripts/health.gd" id="2_md0e3"]
+[ext_resource type="Texture2D" uid="uid://bj6ccyxuaq64a" path="res://art/healthempty.png" id="3_c4w8v"]
+[ext_resource type="Texture2D" uid="uid://bafun1arutji1" path="res://art/healthfull.png" id="4_xwavj"]
+[ext_resource type="Script" uid="uid://bohkct83bf0i6" path="res://scripts/ProgressBar.gd" id="5_nenq2"]
+[ext_resource type="Script" uid="uid://c676at2s78ohp" path="res://scripts/falling.gd" id="6_xwavj"]
+[ext_resource type="Texture2D" uid="uid://d3mdnns5smxqb" path="res://art/burneffect.png" id="7_md484"]
+[ext_resource type="Texture2D" uid="uid://bneynyr4w4rhb" path="res://art/sloweffect.png" id="8_ipns3"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_md0e3"]
 radius = 9.0
 height = 22.0
 
-[node name="Enemy" type="CharacterBody2D" unique_id=1525576307]
+[node name="Enemy" type="CharacterBody2D" unique_id=1525576307 groups=["enemy"]]
 motion_mode = 1
+script = ExtResource("1_ipns3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2987202]
 texture = ExtResource("1_7p1mj")
@@ -24,9 +32,34 @@ position = Vector2(0, -12)
 script = ExtResource("2_md0e3")
 max_health = 5
 
-[node name="HealthBar" type="ProgressBar" parent="." unique_id=1578897269]
-offset_left = -34.0
-offset_top = -64.0
-offset_right = 34.0
-offset_bottom = -37.0
-show_percentage = false
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=133695185 node_paths=PackedStringArray("health")]
+offset_left = -8.0
+offset_top = -39.0
+offset_right = 8.0
+offset_bottom = -36.0
+texture_under = ExtResource("3_c4w8v")
+texture_progress = ExtResource("4_xwavj")
+script = ExtResource("5_nenq2")
+health = NodePath("../Health")
+
+[node name="Falling" type="Node" parent="." unique_id=2072969191 node_paths=PackedStringArray("feet")]
+script = ExtResource("6_xwavj")
+feet = NodePath("../CollisionShape2D2")
+
+[node name="StatusIcons" type="HBoxContainer" parent="." unique_id=1689244987]
+offset_left = -44.0
+offset_top = -45.5
+offset_right = -10.0
+offset_bottom = -29.5
+theme_override_constants/separation = 2
+alignment = 2
+
+[node name="BurnIcon" type="TextureRect" parent="StatusIcons" unique_id=1171106377]
+visible = false
+layout_mode = 2
+texture = ExtResource("7_md484")
+
+[node name="SlowIcon" type="TextureRect" parent="StatusIcons" unique_id=1952776842]
+visible = false
+layout_mode = 2
+texture = ExtResource("8_ipns3")

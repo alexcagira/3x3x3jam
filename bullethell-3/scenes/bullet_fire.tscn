@@ -9,6 +9,7 @@ radius = 7.0
 [node name="Bullet" type="Area2D" unique_id=1138915985]
 script = ExtResource("1_yqby7")
 owner_group = "player"
+element = "Fire"
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=783492551]
 scale = Vector2(0.5833333, 0.5833333)

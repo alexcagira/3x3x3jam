@@ -7,8 +7,11 @@
 [ext_resource type="Script" uid="uid://kkkpfbo0u8r4" path="res://scripts/character.gd" id="3_qlg0r"]
 [ext_resource type="PackedScene" uid="uid://cou4u2nxsceuh" path="res://scenes/bullet.tscn" id="4_dqkch"]
 [ext_resource type="Texture2D" uid="uid://cfdk658vvgf6u" path="res://art/characterwater.png" id="5_smehm"]
+[ext_resource type="PackedScene" uid="uid://yup2x6f60upg" path="res://scenes/bullet_fire.tscn" id="7_d2wvv"]
+[ext_resource type="PackedScene" uid="uid://ca2fye4ypmud8" path="res://scenes/bullet_air.tscn" id="9_3v2ag"]
 [ext_resource type="Texture2D" uid="uid://cyg2xatqvioub" path="res://art/healthorbempty.png" id="9_d2wvv"]
 [ext_resource type="Texture2D" uid="uid://pbl4t4000xcs" path="res://art/healthorbfull.png" id="10_3v2ag"]
+[ext_resource type="Script" uid="uid://c676at2s78ohp" path="res://scripts/falling.gd" id="10_y4r1p"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bhunq"]
 radius = 9.0
@@ -64,7 +67,7 @@ position = Vector2(0, -9)
 
 [node name="FireBulletPool" type="Node" parent="." unique_id=1613794486]
 script = ExtResource("3_qhqgy")
-node_scene = ExtResource("4_dqkch")
+node_scene = ExtResource("7_d2wvv")
 
 [node name="WaterBulletPool" type="Node" parent="." unique_id=850325674]
 script = ExtResource("3_qhqgy")
@@ -72,7 +75,7 @@ node_scene = ExtResource("4_dqkch")
 
 [node name="AirBulletPool" type="Node" parent="." unique_id=1526325003]
 script = ExtResource("3_qhqgy")
-node_scene = ExtResource("4_dqkch")
+node_scene = ExtResource("9_3v2ag")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1621251478]
 
@@ -112,3 +115,7 @@ offset_left = 32.0
 offset_right = 48.0
 offset_bottom = 16.0
 texture = SubResource("AtlasTexture_g4v7s")
+
+[node name="Falling" type="Node" parent="." unique_id=1618666873 node_paths=PackedStringArray("feet")]
+script = ExtResource("10_y4r1p")
+feet = NodePath("../CollisionShape2D")

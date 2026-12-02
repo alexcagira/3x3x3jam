@@ -3,6 +3,8 @@ extends Area2D
 @export var speed : float = 200.0
 @export var owner_group : String
 @export var damage : int = 1
+@export_enum("None", "Air", "Fire", "Water") var element : String = "None"
+
 @onready var destroy_timer : Timer = $DestroyTimer
 
 var move_dir : Vector2
