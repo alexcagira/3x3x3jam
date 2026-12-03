@@ -16,6 +16,9 @@ var last_shoot_time : float
 var characters : Array[PlayerCharacter] = []
 var current : PlayerCharacter
 
+## The direction the character faces, used to pick its animation.
+var facing := "down"
+
 var move_input : Vector2
 
 const JUMP_VELOCITY = -400.0
@@ -33,6 +36,7 @@ func _physics_process(delta):
 	#if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 	#	velocity.y = JUMP_VELOCITY
 	move_and_slide()
+	_update_animation()
 
 func _ready():
 	for child in get_children():
@@ -56,9 +60,7 @@ func _process(delta):
 		switch_character($SpriteFire)
 	if Input.is_action_just_pressed("swap_to_water"):
 		switch_character($SpriteWater)
-
-	current.flip_h = get_global_mouse_position().x > global_position.x
-
+	
 	if Input.is_action_pressed("Shoot"):
 		if Time.get_unix_time_from_system() - last_shoot_time > current.shoot_rate:
 			_shoot()
@@ -122,6 +124,34 @@ func _shoot ():
 	#Need to add audio too.
 	bullet.move_dir = mouse_dir
 	
+func _update_animation():
+	if move_input.length() > 0:
+		facing = _direction_name(move_input)
+		current.play("move_" + facing)
+	elif current.sprite_frames.has_animation("idle_" + facing):
+		current.play("idle_" + facing)
+	elif current.sprite_frames.has_animation("idle"):
+		current.play("idle")
+	else:
+		current.animation = "move_" + facing
+		current.frame = 0
+		current.pause()
+
+
+# Turns a movement direction into one of the six animation names
+func _direction_name(direction : Vector2) -> String:
+	var angle = rad_to_deg(direction.angle())
+	if angle > -60 and angle < 0:
+		return "up_right"
+	if angle >= 0 and angle < 60:
+		return "down_right"
+	if angle >= 60 and angle < 120:
+		return "down"
+	if angle >= 120:
+		return "down_left"
+	if angle <= -120:
+		return "up_left"
+	return "up"
 	
 	
 	

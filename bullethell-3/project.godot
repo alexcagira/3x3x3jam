@@ -16,7 +16,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
 
-Palette="*uid://dif22n8147w4v"
+Palette="*uid://bb6bj01r60qyu"
 
 [display]
 

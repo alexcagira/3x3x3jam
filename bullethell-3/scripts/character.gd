@@ -1,5 +1,5 @@
 class_name PlayerCharacter
-extends Sprite2D
+extends AnimatedSprite2D
 
 # Element orbs on screen. Displays on enemy that steals it too.
 @export var ui_orb : TextureRect
