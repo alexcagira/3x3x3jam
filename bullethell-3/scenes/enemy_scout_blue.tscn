@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bkemxeps3l01m"]
+
+[ext_resource type="PackedScene" uid="uid://8r7d46uv7bhi" path="res://scenes/enemy_scout.tscn" id="1_5wdxu"]
+[ext_resource type="Texture2D" uid="uid://deietqvab08fx" path="res://art/Dragnsquito2.png" id="2_v4s83"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xg3pt"]
+atlas = ExtResource("2_v4s83")
+region = Rect2(0, 0, 116, 57)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0q6hi"]
+atlas = ExtResource("2_v4s83")
+region = Rect2(0, 57, 116, 57)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nr8kb"]
+animations = [{
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_xg3pt")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_0q6hi")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="EnemyScoutBlue" unique_id=1525576307 instance=ExtResource("1_5wdxu")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=1621475654]
+sprite_frames = SubResource("SpriteFrames_nr8kb")
+frame = 1
+frame_progress = 0.032970574
+
+[node name="Health" parent="." index="3" unique_id=1393519547]
+max_health = 9

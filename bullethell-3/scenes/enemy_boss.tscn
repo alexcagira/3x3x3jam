@@ -35,11 +35,12 @@ height = 122.0
 max_speed = 30.0
 acceleration = 0.05
 keep_distance = 140.0
-attack_range = 500.0
-shoot_rate = 1.1
+attack_range = 700.0
+shoot_rate = 1.7
 bullets_per_shot = 7
 spread_angle = 14.0
 orb_height = 110.0
+bullet_pool_group = "boss_bullet_pool"
 knockback = 30.0
 
 [node name="Sprite2D" parent="." index="0" unique_id=1621475654]
@@ -55,7 +56,7 @@ shape = SubResource("CapsuleShape2D_pxn6j")
 position = Vector2(0, 9)
 
 [node name="Health" parent="." index="3" unique_id=1393519547]
-max_health = 40
+max_health = 100
 
 [node name="HealthBar" parent="." index="4" unique_id=133695185]
 offset_left = -31.0

@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://c676at2s78ohp" path="res://scripts/falling.gd" id="6_xwavj"]
 [ext_resource type="Texture2D" uid="uid://d3mdnns5smxqb" path="res://art/burneffect.png" id="7_md484"]
 [ext_resource type="Texture2D" uid="uid://bneynyr4w4rhb" path="res://art/sloweffect.png" id="8_ipns3"]
+[ext_resource type="AudioStream" uid="uid://b12eecvsii4jp" path="res://audio/enemy hit 1.mp3" id="10_8qclf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8qclf"]
 atlas = ExtResource("2_ipns3")
@@ -86,3 +87,7 @@ texture = ExtResource("7_md484")
 visible = false
 layout_mode = 2
 texture = ExtResource("8_ipns3")
+
+[node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=1980084171]
+stream = ExtResource("10_8qclf")
+max_polyphony = 4

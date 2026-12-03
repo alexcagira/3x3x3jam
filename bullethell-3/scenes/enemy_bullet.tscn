@@ -1,7 +1,12 @@
 [gd_scene format=3 uid="uid://bat3metcd2p6e"]
 
 [ext_resource type="PackedScene" uid="uid://cou4u2nxsceuh" path="res://scenes/bullet.tscn" id="1_d2qol"]
-[ext_resource type="Texture2D" uid="uid://0075vbsytmy0" path="res://art/bullet-enemy-orb.png" id="2_qx7rs"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_d2qol"]
+load_path = "res://.godot/imported/bullet-enemy-orb.png-0d0faa4ce39db16af84251c42b4ca349.ctex"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d2qol"]
+radius = 8.0
 
 [node name="Bullet" unique_id=1138915985 instance=ExtResource("1_d2qol")]
 speed = 120.0
@@ -9,4 +14,9 @@ owner_group = "enemy"
 element = "None"
 
 [node name="Sprite" parent="." index="0" unique_id=783492551]
-texture = ExtResource("2_qx7rs")
+scale = Vector2(1.0633326, 1.0633326)
+texture = SubResource("CompressedTexture2D_d2qol")
+vframes = 1
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1227295537]
+shape = SubResource("CircleShape2D_d2qol")

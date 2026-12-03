@@ -236,7 +236,11 @@ text = "AIR ORB"
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_s4lrb")
 theme_override_font_sizes/font_size = 42
-text = "This is the rules for the game and orbs bla bla."
+text = "WATER EFFECT: It is said that this Elemental Orb slows down any threat that comes your way for a few seconds.
+
+FIRE EFFECT: It is said that this Elemental Orb causes your enemies to get damage from being burned for a few seconds.
+
+AIR EFFECT: It is said that this Elemental Orb pushes away your enemies, use it wisely and you may sendthem to the edges where they will fall and die instantaneously."
 autowrap_mode = 3
 
 [node name="PlayBackButton" type="Button" parent="HowToPlayPanel/MarginContainer/VBoxContainer" unique_id=1653340284]

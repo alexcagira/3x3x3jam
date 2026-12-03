@@ -5,12 +5,14 @@
 [ext_resource type="PackedScene" uid="uid://lgxkej68xfok" path="res://scenes/player.tscn" id="2_m7ahb"]
 [ext_resource type="PackedScene" uid="uid://pbusewbvjmgy" path="res://scenes/enemy_brute.tscn" id="4_bbk5w"]
 [ext_resource type="AudioStream" uid="uid://dbvaq364tf08p" path="res://audio/Monk3X.wav" id="6_6sh32"]
+[ext_resource type="PackedScene" uid="uid://cn0uy1yoy80xe" path="res://scenes/enemy_boss_bullet.tscn" id="7_2ku1j"]
 [ext_resource type="Script" uid="uid://gq0x618a28fr" path="res://scripts/node_pool.gd" id="7_bbk5w"]
 [ext_resource type="PackedScene" uid="uid://bat3metcd2p6e" path="res://scenes/enemy_bullet.tscn" id="8_conm7"]
 [ext_resource type="PackedScene" uid="uid://8r7d46uv7bhi" path="res://scenes/enemy_scout.tscn" id="8_d3jkd"]
 [ext_resource type="Script" uid="uid://cb34oxk282wi0" path="res://scripts/enemy_spawner.gd" id="9_conm7"]
 [ext_resource type="PackedScene" uid="uid://b5cyl1xlfoxj7" path="res://scenes/win_screen.tscn" id="10_d3jkd"]
 [ext_resource type="PackedScene" uid="uid://cgmbob6recwdg" path="res://scenes/enemy_boss.tscn" id="10_u3awl"]
+[ext_resource type="PackedScene" uid="uid://bkemxeps3l01m" path="res://scenes/enemy_scout_blue.tscn" id="11_f31uk"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v38iq"]
 texture = ExtResource("1_wwpf4")
@@ -79,6 +81,10 @@ position = Vector2(618, 444)
 script = ExtResource("7_bbk5w")
 node_scene = ExtResource("8_conm7")
 
+[node name="BossBulletPool" type="Node" parent="." unique_id=1195902889 groups=["boss_bullet_pool"]]
+script = ExtResource("7_bbk5w")
+node_scene = ExtResource("7_2ku1j")
+
 [node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1626238223]
 stream = ExtResource("6_6sh32")
 autoplay = true
@@ -93,8 +99,8 @@ floor_layer = NodePath("../TileMap/Layer1")
 doorway_source = null
 doorway_tile = null
 door_facing = null
-enemy_types = Array[PackedScene]([ExtResource("8_d3jkd"), ExtResource("4_bbk5w")])
-wave_counts = null
+enemy_types = Array[PackedScene]([ExtResource("8_d3jkd"), ExtResource("4_bbk5w"), ExtResource("11_f31uk")])
+wave_counts = Array[int]([12, 8, 8])
 boss_scene = ExtResource("10_u3awl")
 win_screen = NodePath("../WinScreen")
 first_spawn_delay = null
@@ -103,3 +109,4 @@ max_alive = null
 min_player_distance = null
 
 [node name="WinScreen" parent="." unique_id=576264561 instance=ExtResource("10_d3jkd")]
+visible = false

@@ -11,6 +11,7 @@ signal killed
 @export var bullets_per_shot : int = 1
 @export var spread_angle : float = 15.0
 @export var orb_height : float = 76.0
+@export var bullet_pool_group : String = "enemy_bullet_pool"
 
 # Bullet power and effects
 @export_group("Element effects")
@@ -20,6 +21,9 @@ signal killed
 @export var burn_tick_rate : float = 1.0 
 #Spped while slowed 40% of normal speed
 @export var slow_factor : float = 0.4
+
+@export_group("Hit feedback")
+@export var flash_time : float = 0.1
 
 var stolen : Array[PlayerCharacter] = []
 
@@ -37,11 +41,14 @@ var slow_until : float
 @onready var falling : Falling = $Falling
 @onready var burn_icon : TextureRect = $StatusIcons/BurnIcon
 @onready var slow_icon : TextureRect = $StatusIcons/SlowIcon
+@onready var hit_sound : AudioStreamPlayer = $HitSound
+
+var flash_tween : Tween
 
 func _ready():
 	player = get_tree().get_first_node_in_group("player")
 	player_hitbox = player.get_node("CollisionShape2D")
-	bullet_pool = get_tree().get_first_node_in_group("enemy_bullet_pool")
+	bullet_pool = get_tree().get_first_node_in_group(bullet_pool_group)
 	health.died.connect(_on_died)
 	falling.fell.connect(_on_died)
 	last_shoot_time = Time.get_unix_time_from_system()
@@ -84,6 +91,8 @@ func _shoot ():
 		bullet.shooter = self
 
 func hit_by_bullet(bullet):
+	hit_sound.play()
+	_flash()
 	health.take_damage(bullet.damage)
 	var now = Time.get_unix_time_from_system()
 	match bullet.element:
@@ -96,6 +105,12 @@ func hit_by_bullet(bullet):
 		"Water":
 			slow_until = now + effect_time
 
+func _flash():
+	if flash_tween:
+		flash_tween.kill()
+	sprite.modulate = Color(10, 10, 10)
+	flash_tween = create_tween()
+	flash_tween.tween_property(sprite, "modulate", Color.WHITE, flash_time)
 
 func steal_orb(element : PlayerCharacter):
 	stolen.append(element)
@@ -113,6 +128,12 @@ func _on_died():
 	if is_instance_valid(player):
 		for element in stolen:
 			player.recover_element(element)
+	
+	var position_in_sound = hit_sound.get_playback_position()
+	hit_sound.reparent(get_parent())
+	hit_sound.play(position_in_sound)
+	hit_sound.finished.connect(hit_sound.queue_free
+	)
 	killed.emit()
 	queue_free()
 
