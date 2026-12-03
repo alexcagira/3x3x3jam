@@ -12,7 +12,7 @@ uniform float light_above : hint_range(0.0, 1.0) = 0.66;
 
 void fragment() {
 	vec3 original = texture(screen_texture, SCREEN_UV).rgb;
-	float brightness = max(original.r, max(original.g, original.b));
+	float brightness = dot(original, vec3(0.299, 0.587, 0.114));
 	if (brightness < dark_below) {
 		COLOR = color_dark;
 	} else if (brightness < light_above) {

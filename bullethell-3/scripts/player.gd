@@ -46,8 +46,7 @@ func _ready():
 	falling.fell.connect(_on_fell)
 
 func _on_fell():
-	falling.respawn()
-	invincible_until = Time.get_unix_time_from_system() + invincible_time
+	Fade.restart_level()
 
 func _process(delta):
 	if Time.get_unix_time_from_system() < invincible_until:		modulate.a = 0.4
@@ -98,8 +97,7 @@ func hit_by_bullet(bullet):
 		if not character.lost:
 			switch_character(character)
 			return
-	get_tree().reload_current_scene.call_deferred()
-
+	Fade.restart_level()
 
 func recover_element(element : PlayerCharacter):
 	element.lost = false

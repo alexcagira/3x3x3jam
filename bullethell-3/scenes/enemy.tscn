@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://h4vha73kt2g8"]
 
-[ext_resource type="Texture2D" uid="uid://c88jsv7x3tca1" path="res://art/Sprite-enemy.png" id="1_7p1mj"]
 [ext_resource type="Script" uid="uid://n3al8dfr7r64" path="res://scripts/enemy.gd" id="1_ipns3"]
+[ext_resource type="Texture2D" uid="uid://ct2s2pvfbvqss" path="res://art/Dragnsquito.png" id="2_ipns3"]
 [ext_resource type="Script" uid="uid://bqrtyv432sfol" path="res://scripts/health.gd" id="2_md0e3"]
 [ext_resource type="Texture2D" uid="uid://bj6ccyxuaq64a" path="res://art/healthempty.png" id="3_c4w8v"]
 [ext_resource type="Texture2D" uid="uid://bafun1arutji1" path="res://art/healthfull.png" id="4_xwavj"]
@@ -9,6 +9,28 @@
 [ext_resource type="Script" uid="uid://c676at2s78ohp" path="res://scripts/falling.gd" id="6_xwavj"]
 [ext_resource type="Texture2D" uid="uid://d3mdnns5smxqb" path="res://art/burneffect.png" id="7_md484"]
 [ext_resource type="Texture2D" uid="uid://bneynyr4w4rhb" path="res://art/sloweffect.png" id="8_ipns3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qclf"]
+atlas = ExtResource("2_ipns3")
+region = Rect2(0, 0, 106, 53)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w8i8w"]
+atlas = ExtResource("2_ipns3")
+region = Rect2(0, 53, 106, 53)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
+animations = [{
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_8qclf")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_w8i8w")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_md0e3"]
 radius = 9.0
@@ -18,8 +40,9 @@ height = 22.0
 motion_mode = 1
 script = ExtResource("1_ipns3")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2987202]
-texture = ExtResource("1_7p1mj")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1621475654]
+sprite_frames = SubResource("SpriteFrames_bhunq")
+frame_progress = 0.48597234
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=502317346]
 position = Vector2(0, 21)
@@ -39,7 +62,6 @@ offset_right = 8.0
 offset_bottom = -36.0
 texture_under = ExtResource("3_c4w8v")
 texture_progress = ExtResource("4_xwavj")
-tint_under = Color(0.2509804, 0.2509804, 0.2509804, 1)
 script = ExtResource("5_nenq2")
 health = NodePath("../Health")
 

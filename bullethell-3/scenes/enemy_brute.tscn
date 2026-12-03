@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://pbusewbvjmgy"]
+
+[ext_resource type="PackedScene" uid="uid://h4vha73kt2g8" path="res://scenes/enemy.tscn" id="1_fu5vb"]
+[ext_resource type="Texture2D" uid="uid://3148w1kj7dtb" path="res://art/Jungroilla.png" id="2_70qhh"]
+[ext_resource type="Texture2D" uid="uid://w4c0s03bnnuq" path="res://art/healthempty_big.png" id="3_0f1un"]
+[ext_resource type="Texture2D" uid="uid://cjh2qcqgb6hl1" path="res://art/healthfull_big.png" id="4_deheh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sffnb"]
+atlas = ExtResource("2_70qhh")
+region = Rect2(0, 0, 108, 94)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0f1un"]
+atlas = ExtResource("2_70qhh")
+region = Rect2(108, 0, 108, 94)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_deheh"]
+animations = [{
+"frames": [{
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_sffnb")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_0f1un")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_70qhh"]
+radius = 40.0
+height = 92.0
+
+[node name="EnemyBrute" unique_id=1525576307 instance=ExtResource("1_fu5vb")]
+max_speed = 35.0
+acceleration = 0.05
+keep_distance = 60.0
+attack_range = 340.0
+shoot_rate = 1.6
+bullets_per_shot = 3
+spread_angle = 18.0
+orb_height = 108.0
+knockback = 80.0
+
+[node name="Sprite2D" parent="." index="0" unique_id=1621475654]
+position = Vector2(3, 0)
+sprite_frames = SubResource("SpriteFrames_deheh")
+frame_progress = 0.26462778
+
+[node name="CollisionShape2D2" parent="." index="1" unique_id=502317346]
+position = Vector2(0, 1)
+shape = SubResource("CapsuleShape2D_70qhh")
+
+[node name="Muzzle" parent="." index="2" unique_id=773298489]
+position = Vector2(0, -42)
+
+[node name="Health" parent="." index="3" unique_id=1393519547]
+max_health = 10
+
+[node name="HealthBar" parent="." index="4" unique_id=133695185]
+offset_left = -7.0
+offset_top = -55.5
+offset_right = 9.0
+offset_bottom = -52.5
+texture_under = ExtResource("3_0f1un")
+texture_progress = ExtResource("4_deheh")
+
+[node name="StatusIcons" parent="." index="6" unique_id=1689244987]
+offset_left = -43.0
+offset_top = -58.0
+offset_right = -9.0
+offset_bottom = -42.0

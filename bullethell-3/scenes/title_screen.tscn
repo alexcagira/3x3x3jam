@@ -2,10 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://pbl4t4000xcs" path="res://art/healthorbfull.png" id="1_fgkus"]
 [ext_resource type="Script" uid="uid://yl3w4vfad55l" path="res://scripts/title_screen.gd" id="1_sa3yf"]
+[ext_resource type="Texture2D" uid="uid://diqx4rx0ak6n5" path="res://art/titlelogo.png" id="2_dc4i4"]
 [ext_resource type="FontFile" uid="uid://dmpoonspmqkbp" path="res://fonts/Pixelify_Sans/static/PixelifySans-Bold.ttf" id="2_s4lrb"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_s4lrb"]
-load_path = "res://.godot/imported/speaker.png-9bafff95320df8fafb1b4b34e7928d48.ctex"
+[ext_resource type="Texture2D" uid="uid://c8l7wg42xj84s" path="res://art/speaker.png" id="4_e54dn"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_sa3yf"]
 load_path = "res://.godot/imported/healthorbfull.png-6fc307e09d99d03dd615f0996e95a663.ctex"
@@ -37,18 +36,14 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 color = Color(0.19076231, 0.19076234, 0.19076231, 1)
 
-[node name="Title" type="Label" parent="." unique_id=753734379]
+[node name="Title" type="TextureRect" parent="." unique_id=1940073560]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 727.0
-offset_top = 203.0
-offset_right = 1203.0
-offset_bottom = 354.0
-theme_override_fonts/font = ExtResource("2_s4lrb")
-theme_override_font_sizes/font_size = 110
-text = "MONK3X"
-horizontal_alignment = 1
-vertical_alignment = 1
+offset_top = 159.0
+offset_right = 1227.0
+offset_bottom = 409.0
+texture = ExtResource("2_dc4i4")
 
 [node name="MainMenu" type="VBoxContainer" parent="." unique_id=633725315]
 unique_name_in_owner = true
@@ -98,7 +93,7 @@ offset_bottom = 50.0
 
 [node name="TextureRect" type="TextureRect" parent="AudioSettings" unique_id=1807961773]
 layout_mode = 2
-texture = SubResource("CompressedTexture2D_s4lrb")
+texture = ExtResource("4_e54dn")
 expand_mode = 3
 
 [node name="VolumeSlider" type="HSlider" parent="AudioSettings" unique_id=432959045]

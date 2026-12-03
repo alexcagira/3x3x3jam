@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://8r7d46uv7bhi"]
+
+[ext_resource type="PackedScene" uid="uid://h4vha73kt2g8" path="res://scenes/enemy.tscn" id="1_6t8ru"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mqrbs"]
+size = Vector2(100, 51)
+
+[node name="EnemyScout" unique_id=1525576307 instance=ExtResource("1_6t8ru")]
+max_speed = 3.0
+keep_distance = 120.0
+attack_range = 260.0
+shoot_rate = 0.6
+knockback = 450.0
+
+[node name="CollisionShape2D2" parent="." index="1" unique_id=502317346]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_mqrbs")
+
+[node name="Muzzle" parent="." index="2" unique_id=773298489]
+position = Vector2(0, -22)

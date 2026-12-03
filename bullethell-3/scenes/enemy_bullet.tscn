@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://bat3metcd2p6e"]
 
 [ext_resource type="PackedScene" uid="uid://cou4u2nxsceuh" path="res://scenes/bullet.tscn" id="1_d2qol"]
+[ext_resource type="Texture2D" uid="uid://0075vbsytmy0" path="res://art/bullet-enemy-orb.png" id="2_qx7rs"]
 
 [node name="Bullet" unique_id=1138915985 instance=ExtResource("1_d2qol")]
 speed = 120.0
 owner_group = "enemy"
 element = "None"
+
+[node name="Sprite" parent="." index="0" unique_id=783492551]
+texture = ExtResource("2_qx7rs")

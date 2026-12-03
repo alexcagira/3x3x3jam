@@ -3,10 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://j5gvyxkgcqnt" path="res://art/Sprite-1.png" id="1_wwpf4"]
 [ext_resource type="Texture2D" uid="uid://dqclvglisdif4" path="res://art/tilemap2.png" id="2_ejswk"]
 [ext_resource type="PackedScene" uid="uid://lgxkej68xfok" path="res://scenes/player.tscn" id="2_m7ahb"]
-[ext_resource type="PackedScene" uid="uid://h4vha73kt2g8" path="res://scenes/enemy.tscn" id="3_dwgg1"]
+[ext_resource type="PackedScene" uid="uid://pbusewbvjmgy" path="res://scenes/enemy_brute.tscn" id="4_bbk5w"]
 [ext_resource type="AudioStream" uid="uid://dbvaq364tf08p" path="res://audio/Monk3X.wav" id="6_6sh32"]
 [ext_resource type="Script" uid="uid://gq0x618a28fr" path="res://scripts/node_pool.gd" id="7_bbk5w"]
 [ext_resource type="PackedScene" uid="uid://bat3metcd2p6e" path="res://scenes/enemy_bullet.tscn" id="8_conm7"]
+[ext_resource type="PackedScene" uid="uid://8r7d46uv7bhi" path="res://scenes/enemy_scout.tscn" id="8_d3jkd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v38iq"]
 texture = ExtResource("1_wwpf4")
@@ -68,8 +69,8 @@ motion_mode = 1
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=24258132]
 zoom = Vector2(2, 2)
 
-[node name="Enemy" parent="." unique_id=1525576307 instance=ExtResource("3_dwgg1")]
-position = Vector2(852, 288)
+[node name="EnemyBrute" parent="." unique_id=1525576307 instance=ExtResource("4_bbk5w")]
+position = Vector2(618, 444)
 
 [node name="EnemyBulletPool" type="Node" parent="." unique_id=1298966859 groups=["enemy_bullet_pool"]]
 script = ExtResource("7_bbk5w")
@@ -79,3 +80,6 @@ node_scene = ExtResource("8_conm7")
 stream = ExtResource("6_6sh32")
 volume_db = -24.0
 autoplay = true
+
+[node name="EnemyScout" parent="." unique_id=1677309757 instance=ExtResource("8_d3jkd")]
+position = Vector2(1238, 232)

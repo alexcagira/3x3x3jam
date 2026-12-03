@@ -8,6 +8,9 @@ signal killed
 @export var keep_distance : float = 80.0
 @export var attack_range : float = 300.0
 @export var shoot_rate : float = 1.0
+@export var bullets_per_shot : int = 1
+@export var spread_angle : float = 15.0
+@export var orb_height : float = 76.0
 
 # Bullet power and effects
 @export_group("Element effects")
@@ -29,7 +32,7 @@ var last_burn_tick : float
 var slow_until : float
 
 @onready var health : Health = $Health
-@onready var sprite : Sprite2D = $Sprite2D
+@onready var sprite : AnimatedSprite2D = $Sprite2D
 @onready var muzzle : Node2D = $Muzzle
 @onready var falling : Falling = $Falling
 @onready var burn_icon : TextureRect = $StatusIcons/BurnIcon
@@ -41,6 +44,7 @@ func _ready():
 	bullet_pool = get_tree().get_first_node_in_group("enemy_bullet_pool")
 	health.died.connect(_on_died)
 	falling.fell.connect(_on_died)
+	last_shoot_time = Time.get_unix_time_from_system()
 
 func _physics_process(delta):
 	
@@ -70,10 +74,14 @@ func _process(delta):
 
 func _shoot ():
 	last_shoot_time = Time.get_unix_time_from_system()
-	var bullet = bullet_pool.spawn()
-	bullet.global_position = muzzle.global_position
-	bullet.move_dir = muzzle.global_position.direction_to(player_hitbox.global_position)
-	bullet.shooter = self
+	var aim = muzzle.global_position.direction_to(player_hitbox.global_position)
+
+	for i in bullets_per_shot:
+		var step = i - (bullets_per_shot - 1) / 2.0
+		var bullet = bullet_pool.spawn()
+		bullet.global_position = muzzle.global_position
+		bullet.move_dir = aim.rotated(deg_to_rad(step * spread_angle))
+		bullet.shooter = self
 
 func hit_by_bullet(bullet):
 	health.take_damage(bullet.damage)
@@ -97,7 +105,7 @@ func steal_orb(element : PlayerCharacter):
 	
 	#Starts on the player theb float above the enemy.
 	orb.global_position = player.global_position
-	var above_head = Vector2(0, -76 -18 * (stolen.size() -1))
+	var above_head = Vector2(0, -orb_height -18 * (stolen.size() -1))
 	create_tween().tween_property(orb, "position", above_head, 0.4)
 
 func _on_died():
