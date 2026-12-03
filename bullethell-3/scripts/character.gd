@@ -8,6 +8,7 @@ extends AnimatedSprite2D
 
 #Played everytime the character shoots.
 @export var shoot_sound : AudioStreamPlayer
+@export var regain_sound : AudioStreamPlayer
 
 @export var bullet_pool : Node
 @export var shoot_rate : float = 0.1

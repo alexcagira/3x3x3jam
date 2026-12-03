@@ -45,7 +45,8 @@ knockback = 80.0
 [node name="Sprite2D" parent="." index="0" unique_id=1621475654]
 position = Vector2(3, 0)
 sprite_frames = SubResource("SpriteFrames_deheh")
-frame_progress = 0.26462778
+autoplay = "default"
+frame_progress = 0.37739548
 
 [node name="CollisionShape2D2" parent="." index="1" unique_id=502317346]
 position = Vector2(0, 1)

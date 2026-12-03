@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ddn3w3a1cqghm"
+path="res://.godot/imported/regain fire.mp3-95f8c19028cd216dcd6abda46eb5e661.mp3str"
+
+[deps]
+
+source_file="res://audio/regain fire.mp3"
+dest_files=["res://.godot/imported/regain fire.mp3-95f8c19028cd216dcd6abda46eb5e661.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

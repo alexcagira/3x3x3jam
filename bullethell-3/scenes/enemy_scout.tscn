@@ -12,6 +12,9 @@ attack_range = 260.0
 shoot_rate = 0.6
 knockback = 450.0
 
+[node name="Sprite2D" parent="." index="0" unique_id=1621475654]
+autoplay = "default"
+
 [node name="CollisionShape2D2" parent="." index="1" unique_id=502317346]
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_mqrbs")

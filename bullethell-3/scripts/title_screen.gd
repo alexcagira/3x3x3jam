@@ -5,6 +5,8 @@ extends Control
 @onready var how_to_play_panel : Control = %HowToPlayPanel
 @onready var volume_slider : Control = %VolumeSlider
 
+var quiet_focus := false
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	%StartButton.pressed.connect(_on_start_pressed)
@@ -13,6 +15,11 @@ func _ready():
 	%StoryBackButton.pressed.connect(_on_back_pressed)
 	%PlayBackButton.pressed.connect(_on_back_pressed)
 	volume_slider.value_changed.connect(_on_volume_changed)
+	
+	for button in find_children("*", "Button"):
+		button.mouse_entered.connect(button.grab_focus)
+		button.focus_entered.connect(_on_button_focused)
+		button.pressed.connect(%ButtonPress.play)
 	
 	#Start the slider at the current volume
 	volume_slider.value = db_to_linear(AudioServer.get_bus_volume_db(0))
@@ -36,6 +43,7 @@ func _show_only(screen : Control):
 	#The panels have their own headings, big title only shows on mennu
 	%Title.visible = (screen == main_menu)
 	
+	quiet_focus = true
 	#Highlight a button, so Enter or a gamepad works
 	if screen == main_menu:
 		%StartButton.grab_focus()
@@ -43,9 +51,18 @@ func _show_only(screen : Control):
 		%StoryBackButton.grab_focus()
 	else:
 		%PlayBackButton.grab_focus()
+	quiet_focus = false
+
+func on_button_focused():
+	if quiet_focus or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		return
+	%ButtonHover.play()
+
 
 #Start on level 1
 func _on_start_pressed():
+	%StartButton.disabled = true
+	await %ButtonPress.finished
 	get_tree().change_scene_to_file("res://scenes/level1.tscn")
 
 func _on_story_pressed():
@@ -61,3 +78,9 @@ func _on_volume_changed(value : float):
 	#Bus 0 - every sound in the game goes through it
 	AudioServer.set_bus_volume_db(0, linear_to_db(value))
 	AudioServer.set_bus_mute(0, value == 0.0)
+
+func _on_button_focused():
+	#Clicking a button also focuses it, but the click has its own sound.
+	if quiet_focus or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		return
+	%ButtonHover.play()

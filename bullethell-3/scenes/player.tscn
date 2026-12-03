@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://c7dpepkila3vc" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://ci1aqtohhhrx7" path="res://art/MC_Sprites_grid.png" id="2_a8ls1"]
+[ext_resource type="AudioStream" uid="uid://cw675xyt4ltcr" path="res://audio/monkey damage 1.mp3" id="2_i4ail"]
+[ext_resource type="AudioStream" uid="uid://c6ifv4nohp4f8" path="res://audio/monkey damage 2.mp3" id="3_a38lo"]
 [ext_resource type="Script" uid="uid://gq0x618a28fr" path="res://scripts/node_pool.gd" id="3_qhqgy"]
 [ext_resource type="Script" uid="uid://kkkpfbo0u8r4" path="res://scripts/character.gd" id="3_qlg0r"]
 [ext_resource type="AudioStream" uid="uid://b2d7i583xrk6l" path="res://audio/airstaff attack 1.mp3" id="4_a8ls1"]
@@ -10,12 +12,22 @@
 [ext_resource type="AudioStream" uid="uid://buvrov7kitn5u" path="res://audio/airstaff attack 2.mp3" id="5_qfm1y"]
 [ext_resource type="AudioStream" uid="uid://cqm25udebf7mk" path="res://audio/firestaff attack 2.mp3" id="6_qfm1y"]
 [ext_resource type="PackedScene" uid="uid://yup2x6f60upg" path="res://scenes/bullet_fire.tscn" id="7_d2wvv"]
+[ext_resource type="AudioStream" uid="uid://bn7jvq2svkj1k" path="res://audio/regain air.mp3" id="8_4ni07"]
 [ext_resource type="AudioStream" uid="uid://dfh7iy3f8o75p" path="res://audio/waterstaff attack 1.mp3" id="8_fulsm"]
 [ext_resource type="PackedScene" uid="uid://ca2fye4ypmud8" path="res://scenes/bullet_air.tscn" id="9_3v2ag"]
 [ext_resource type="AudioStream" uid="uid://cwmtd8csjesv6" path="res://audio/waterstaff attack 2.mp3" id="9_4r5pv"]
 [ext_resource type="Texture2D" uid="uid://cyg2xatqvioub" path="res://art/healthorbempty.png" id="9_d2wvv"]
 [ext_resource type="Texture2D" uid="uid://pbl4t4000xcs" path="res://art/healthorbfull.png" id="10_3v2ag"]
 [ext_resource type="Script" uid="uid://c676at2s78ohp" path="res://scripts/falling.gd" id="10_y4r1p"]
+[ext_resource type="AudioStream" uid="uid://ddn3w3a1cqghm" path="res://audio/regain fire.mp3" id="11_l71n6"]
+[ext_resource type="AudioStream" uid="uid://dng38xog5w8lg" path="res://audio/regain water.mp3" id="14_ke2ow"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_sn0t7"]
+playback_mode = 1
+random_pitch = 1.2476096
+streams_count = 2
+stream_0/stream = ExtResource("2_i4ail")
+stream_1/stream = ExtResource("3_a38lo")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qfm1y"]
 atlas = ExtResource("2_a8ls1")
@@ -259,8 +271,8 @@ stream_0/stream = ExtResource("8_fulsm")
 stream_1/stream = ExtResource("9_4r5pv")
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bhunq"]
-radius = 9.0
-height = 22.0
+radius = 18.0
+height = 84.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yf5fn"]
 atlas = ExtResource("10_3v2ag")
@@ -277,7 +289,10 @@ region = Rect2(0, 0, 16, 16)
 [node name="Player" type="CharacterBody2D" unique_id=938015686]
 script = ExtResource("1_g2els")
 
-[node name="SpriteAir" type="AnimatedSprite2D" parent="." unique_id=1570090516 node_paths=PackedStringArray("ui_orb", "shoot_sound", "bullet_pool")]
+[node name="PlayerHurt" type="AudioStreamPlayer" parent="." unique_id=1497081724]
+stream = SubResource("AudioStreamRandomizer_sn0t7")
+
+[node name="SpriteAir" type="AnimatedSprite2D" parent="." unique_id=1570090516 node_paths=PackedStringArray("ui_orb", "shoot_sound", "regain_sound", "bullet_pool")]
 position = Vector2(0, 32)
 sprite_frames = SubResource("SpriteFrames_bhunq")
 animation = &"idle"
@@ -286,6 +301,7 @@ offset = Vector2(0, -32)
 script = ExtResource("3_qlg0r")
 ui_orb = NodePath("../CanvasLayer/HealthOrbs/AirOrb")
 shoot_sound = NodePath("ShootSound")
+regain_sound = NodePath("RegainAir")
 bullet_pool = NodePath("../AirBulletPool")
 shoot_rate = 1.0
 
@@ -293,7 +309,10 @@ shoot_rate = 1.0
 stream = SubResource("AudioStreamRandomizer_bhunq")
 max_polyphony = 8
 
-[node name="SpriteFire" type="AnimatedSprite2D" parent="." unique_id=952884269 node_paths=PackedStringArray("ui_orb", "shoot_sound", "bullet_pool")]
+[node name="RegainAir" type="AudioStreamPlayer" parent="SpriteAir" unique_id=239272310]
+stream = ExtResource("8_4ni07")
+
+[node name="SpriteFire" type="AnimatedSprite2D" parent="." unique_id=952884269 node_paths=PackedStringArray("ui_orb", "shoot_sound", "regain_sound", "bullet_pool")]
 visible = false
 position = Vector2(0, 32)
 sprite_frames = SubResource("SpriteFrames_bhunq")
@@ -303,6 +322,7 @@ script = ExtResource("3_qlg0r")
 ui_orb = NodePath("../CanvasLayer/HealthOrbs/FireOrb")
 element = "Fire"
 shoot_sound = NodePath("ShootSound")
+regain_sound = NodePath("RegainFire")
 bullet_pool = NodePath("../FireBulletPool")
 shoot_rate = 0.5
 
@@ -310,7 +330,10 @@ shoot_rate = 0.5
 stream = SubResource("AudioStreamRandomizer_fulsm")
 max_polyphony = 4
 
-[node name="SpriteWater" type="AnimatedSprite2D" parent="." unique_id=1620516383 node_paths=PackedStringArray("ui_orb", "shoot_sound", "bullet_pool")]
+[node name="RegainFire" type="AudioStreamPlayer" parent="SpriteFire" unique_id=707128432]
+stream = ExtResource("11_l71n6")
+
+[node name="SpriteWater" type="AnimatedSprite2D" parent="." unique_id=1620516383 node_paths=PackedStringArray("ui_orb", "shoot_sound", "regain_sound", "bullet_pool")]
 visible = false
 position = Vector2(0, 32)
 sprite_frames = SubResource("SpriteFrames_bhunq")
@@ -320,6 +343,7 @@ script = ExtResource("3_qlg0r")
 ui_orb = NodePath("../CanvasLayer/HealthOrbs/WaterOrb")
 element = "Water"
 shoot_sound = NodePath("ShootSound")
+regain_sound = NodePath("RegainWater")
 bullet_pool = NodePath("../WaterBulletPool")
 shoot_rate = 1.0
 
@@ -327,8 +351,11 @@ shoot_rate = 1.0
 stream = SubResource("AudioStreamRandomizer_riqys")
 max_polyphony = 4
 
+[node name="RegainWater" type="AudioStreamPlayer" parent="SpriteWater" unique_id=1491439239]
+stream = ExtResource("14_ke2ow")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2048789237]
-position = Vector2(0, 21)
+position = Vector2(-6, 4)
 shape = SubResource("CapsuleShape2D_bhunq")
 
 [node name="Muzzle" type="Node2D" parent="." unique_id=1969849924]

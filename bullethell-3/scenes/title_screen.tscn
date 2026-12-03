@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://diqx4rx0ak6n5" path="res://art/titlelogo.png" id="2_dc4i4"]
 [ext_resource type="FontFile" uid="uid://dmpoonspmqkbp" path="res://fonts/Pixelify_Sans/static/PixelifySans-Bold.ttf" id="2_s4lrb"]
 [ext_resource type="Texture2D" uid="uid://c8l7wg42xj84s" path="res://art/speaker.png" id="4_e54dn"]
+[ext_resource type="AudioStream" uid="uid://8ou7hlll2igt" path="res://audio/Monk3X Main menu.mp3" id="6_e54dn"]
+[ext_resource type="AudioStream" uid="uid://dvr1s0r8kplrk" path="res://audio/button hover.mp3" id="7_cs5ya"]
+[ext_resource type="AudioStream" uid="uid://cgkdr0fs0yder" path="res://audio/button select.mp3" id="8_mykxm"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_sa3yf"]
 load_path = "res://.godot/imported/healthorbfull.png-6fc307e09d99d03dd615f0996e95a663.ctex"
@@ -242,3 +245,15 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("2_s4lrb")
 theme_override_font_sizes/font_size = 42
 text = "Back"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1984461939]
+stream = ExtResource("6_e54dn")
+autoplay = true
+
+[node name="ButtonHover" type="AudioStreamPlayer" parent="." unique_id=1897125398]
+unique_name_in_owner = true
+stream = ExtResource("7_cs5ya")
+
+[node name="ButtonPress" type="AudioStreamPlayer" parent="." unique_id=1791560831]
+unique_name_in_owner = true
+stream = ExtResource("8_mykxm")

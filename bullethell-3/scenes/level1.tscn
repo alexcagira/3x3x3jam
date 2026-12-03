@@ -8,6 +8,9 @@
 [ext_resource type="Script" uid="uid://gq0x618a28fr" path="res://scripts/node_pool.gd" id="7_bbk5w"]
 [ext_resource type="PackedScene" uid="uid://bat3metcd2p6e" path="res://scenes/enemy_bullet.tscn" id="8_conm7"]
 [ext_resource type="PackedScene" uid="uid://8r7d46uv7bhi" path="res://scenes/enemy_scout.tscn" id="8_d3jkd"]
+[ext_resource type="Script" uid="uid://cb34oxk282wi0" path="res://scripts/enemy_spawner.gd" id="9_conm7"]
+[ext_resource type="PackedScene" uid="uid://b5cyl1xlfoxj7" path="res://scenes/win_screen.tscn" id="10_d3jkd"]
+[ext_resource type="PackedScene" uid="uid://cgmbob6recwdg" path="res://scenes/enemy_boss.tscn" id="10_u3awl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v38iq"]
 texture = ExtResource("1_wwpf4")
@@ -78,8 +81,25 @@ node_scene = ExtResource("8_conm7")
 
 [node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1626238223]
 stream = ExtResource("6_6sh32")
-volume_db = -24.0
 autoplay = true
 
 [node name="EnemyScout" parent="." unique_id=1677309757 instance=ExtResource("8_d3jkd")]
 position = Vector2(1238, 232)
+
+[node name="DoorSpawner" type="Node" parent="." unique_id=1415518925 node_paths=PackedStringArray("blocks_layer", "floor_layer", "win_screen")]
+script = ExtResource("9_conm7")
+blocks_layer = NodePath("../TileMap/Layer2")
+floor_layer = NodePath("../TileMap/Layer1")
+doorway_source = null
+doorway_tile = null
+door_facing = null
+enemy_types = Array[PackedScene]([ExtResource("8_d3jkd"), ExtResource("4_bbk5w")])
+wave_counts = null
+boss_scene = ExtResource("10_u3awl")
+win_screen = NodePath("../WinScreen")
+first_spawn_delay = null
+spawn_interval = null
+max_alive = null
+min_player_distance = null
+
+[node name="WinScreen" parent="." unique_id=576264561 instance=ExtResource("10_d3jkd")]

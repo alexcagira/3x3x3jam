@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://cgmbob6recwdg"]
+
+[ext_resource type="PackedScene" uid="uid://h4vha73kt2g8" path="res://scenes/enemy.tscn" id="1_5xr4n"]
+[ext_resource type="Texture2D" uid="uid://cq4iqvm6ef4ig" path="res://art/BOSS_ENEMY.png" id="2_xu5hf"]
+[ext_resource type="Texture2D" uid="uid://dxusy1ddrasfl" path="res://art/healthempty_boss.png" id="3_bdlgx"]
+[ext_resource type="Texture2D" uid="uid://7sup7en553xx" path="res://art/healthfull_boss.png" id="4_lujot"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lq6pu"]
+atlas = ExtResource("2_xu5hf")
+region = Rect2(0, 0, 134, 126)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bdlgx"]
+atlas = ExtResource("2_xu5hf")
+region = Rect2(134, 0, 134, 126)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lujot"]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_lq6pu")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_bdlgx")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pxn6j"]
+radius = 53.0
+height = 122.0
+
+[node name="EnemyBoss" unique_id=1525576307 instance=ExtResource("1_5xr4n")]
+max_speed = 30.0
+acceleration = 0.05
+keep_distance = 140.0
+attack_range = 500.0
+shoot_rate = 1.1
+bullets_per_shot = 7
+spread_angle = 14.0
+orb_height = 110.0
+knockback = 30.0
+
+[node name="Sprite2D" parent="." index="0" unique_id=1621475654]
+sprite_frames = SubResource("SpriteFrames_lujot")
+autoplay = "default"
+frame_progress = 0.78878
+
+[node name="CollisionShape2D2" parent="." index="1" unique_id=502317346]
+position = Vector2(0, 1)
+shape = SubResource("CapsuleShape2D_pxn6j")
+
+[node name="Muzzle" parent="." index="2" unique_id=773298489]
+position = Vector2(0, 9)
+
+[node name="Health" parent="." index="3" unique_id=1393519547]
+max_health = 40
+
+[node name="HealthBar" parent="." index="4" unique_id=133695185]
+offset_left = -31.0
+offset_top = -71.5
+offset_right = 33.0
+offset_bottom = -65.5
+texture_under = ExtResource("3_bdlgx")
+texture_progress = ExtResource("4_lujot")
+
+[node name="Falling" parent="." index="5" unique_id=2072969191]
+process_mode = 4
+
+[node name="StatusIcons" parent="." index="6" unique_id=1689244987]
+offset_left = -67.0
+offset_top = -78.0
+offset_right = -33.0
+offset_bottom = -62.0

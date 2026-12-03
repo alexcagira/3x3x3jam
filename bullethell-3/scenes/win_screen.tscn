@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://b5cyl1xlfoxj7"]
+
+[ext_resource type="Script" uid="uid://d3e5pg512fl5n" path="res://scripts/win_screen.gd" id="1_erk2x"]
+[ext_resource type="FontFile" uid="uid://dmpoonspmqkbp" path="res://fonts/Pixelify_Sans/static/PixelifySans-Bold.ttf" id="1_wv5lq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhunq"]
+content_margin_left = 48.0
+content_margin_top = 40.0
+content_margin_right = 48.0
+content_margin_bottom = 40.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[node name="WinScreen" type="CanvasLayer" unique_id=576264561]
+process_mode = 3
+layer = 10
+script = ExtResource("1_erk2x")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1945032242]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1323210472]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -420.0
+offset_top = -230.0
+offset_right = 420.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bhunq")
+
+[node name="VBox" type="VBoxContainer" parent="Panel" unique_id=1976392530]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Title" type="Label" parent="Panel/VBox" unique_id=2115874852]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_wv5lq")
+theme_override_font_sizes/font_size = 64
+text = "THANKS FOR PLAYING!"
+horizontal_alignment = 1
+
+[node name="Message" type="Label" parent="Panel/VBox" unique_id=913504722]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_wv5lq")
+theme_override_font_sizes/font_size = 36
+text = "You defeated the boss and recovered the Earth element!"
+
+[node name="PlayAgainButton" type="Button" parent="Panel/VBox" unique_id=1949436972]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_wv5lq")
+theme_override_font_sizes/font_size = 42
+text = "Play again"
+
+[node name="MenuButton" type="Button" parent="Panel/VBox" unique_id=1009623142]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_wv5lq")
+theme_override_font_sizes/font_size = 42
+text = "Main menu"

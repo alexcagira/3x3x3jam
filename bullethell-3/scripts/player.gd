@@ -5,12 +5,18 @@ extends CharacterBody2D
 @export var braking : float = 0.15
 @export var invincible_time : float = 1.5
 
+@export_group("Dash")
+@export var dash_cooldown : float = 5.0
+@export var dash_speed : float = 400.0
+@export var dash_time : float = 0.15
+
 var invincible_until : float
 var last_shoot_time : float
 
 #Defined sprite to show at beginning of game.
 @onready var muzzle = $Muzzle
 @onready var falling : Falling = $Falling
+@onready var hurt_sound : AudioStreamPlayer = $PlayerHurt
 
 #Character swap.
 var characters : Array[PlayerCharacter] = []
@@ -20,23 +26,35 @@ var current : PlayerCharacter
 var facing := "down"
 
 var move_input : Vector2
-
-const JUMP_VELOCITY = -400.0
-
+var facing_dir := Vector2.DOWN
+var dash_dir : Vector2
+var dashing_until : float
+var dash_ready_at : float
 
 func _physics_process(delta):
 	# Movement handler
 	move_input = Input.get_vector("Left","Right","Up","Down")
-	
 	if move_input.length() > 0:
+		facing_dir = move_input.normalized()
+	
+	var now = Time.get_unix_time_from_system()
+	if Input.is_action_just_pressed("Dash") and now >= dash_ready_at:
+		_start_dash(now)
+	
+	if now < dashing_until:
+		velocity = dash_dir * dash_speed #While dashing, normal steering is ignored.
+	elif move_input.length() > 0:
 		velocity = velocity.lerp(move_input * max_speed, acceleration)
 	else:
 		velocity = velocity.lerp(Vector2.ZERO, braking)
-	# Handle jump.
-	#if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-	#	velocity.y = JUMP_VELOCITY
 	move_and_slide()
 	_update_animation()
+
+func _start_dash(now : float):
+	dash_dir = facing_dir
+	dashing_until = now + dash_time
+	dash_ready_at = now + dash_cooldown
+	invincible_until = max(invincible_until, dashing_until)
 
 func _ready():
 	for child in get_children():
@@ -86,6 +104,7 @@ func hit_by_bullet(bullet):
 	if not is_instance_valid(bullet.shooter):
 		return #the enemy that fired is already dead, so can't take the orb
 	invincible_until = Time.get_unix_time_from_system() + invincible_time
+	hurt_sound.play()
 	
 	# The active element is lost and the enemy takes it.
 	current.lost = true
@@ -102,7 +121,9 @@ func hit_by_bullet(bullet):
 func recover_element(element : PlayerCharacter):
 	element.lost = false
 	element.ui_orb.visible = true
-
+	
+	if element.regain_sound:
+		element.regain_sound.play()
 
 
 #Shooting logic
