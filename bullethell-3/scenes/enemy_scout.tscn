@@ -20,3 +20,6 @@ shape = SubResource("RectangleShape2D_mqrbs")
 
 [node name="Muzzle" parent="." index="2" unique_id=773298489]
 position = Vector2(0, -22)
+
+[node name="Health" parent="." index="3" unique_id=1393519547]
+max_health = 7
