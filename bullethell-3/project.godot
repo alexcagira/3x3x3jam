@@ -14,6 +14,10 @@ config/name="bullethell3"
 run/main_scene="uid://cilww2t1qmtom"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[autoload]
+
+Palette="*uid://dif22n8147w4v"
+
 [display]
 
 window/size/viewport_width=1920

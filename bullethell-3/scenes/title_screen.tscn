@@ -163,6 +163,7 @@ alignment = 1
 layout_mode = 2
 
 [node name="WaterTexture" type="TextureRect" parent="HowToPlayPanel/MarginContainer/VBoxContainer/HowToPlayOrbs/WaterContainer" unique_id=1454934953]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 texture = SubResource("AtlasTexture_sa3yf")
@@ -177,6 +178,7 @@ text = "WATER ORB"
 layout_mode = 2
 
 [node name="FireTexture" type="TextureRect" parent="HowToPlayPanel/MarginContainer/VBoxContainer/HowToPlayOrbs/FireContainer" unique_id=978504397]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 texture = SubResource("AtlasTexture_s4lrb")
@@ -191,6 +193,7 @@ text = "FIRE ORB"
 layout_mode = 2
 
 [node name="AirTexture" type="TextureRect" parent="HowToPlayPanel/MarginContainer/VBoxContainer/HowToPlayOrbs/AirContainer" unique_id=657856837]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 texture = SubResource("AtlasTexture_bhunq")

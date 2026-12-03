@@ -17,6 +17,15 @@ func _ready():
 	#Start the slider at the current volume
 	volume_slider.value = db_to_linear(AudioServer.get_bus_volume_db(0))
 	_show_only(main_menu)
+	
+		# Hovering an orb shows the whole screen in that element's colours.
+	%WaterTexture.mouse_entered.connect(Palette.use.bind("Water"))
+	%FireTexture.mouse_entered.connect(Palette.use.bind("Fire"))
+	%AirTexture.mouse_entered.connect(Palette.use.bind("Air"))
+	%WaterTexture.mouse_exited.connect(Palette.use.bind(Palette.DEFAULT_PALETTE))
+	%FireTexture.mouse_exited.connect(Palette.use.bind(Palette.DEFAULT_PALETTE))
+	%AirTexture.mouse_exited.connect(Palette.use.bind(Palette.DEFAULT_PALETTE))
+	Palette.use(Palette.DEFAULT_PALETTE)
 
 #Shows one of the three screens and hides the other two
 func _show_only(screen : Control):

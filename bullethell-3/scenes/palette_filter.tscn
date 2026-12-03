@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bb6bj01r60qyu"]
+
+[ext_resource type="Shader" uid="uid://bdw4q7sbbdvec" path="res://shader/palette.gdshader" id="1_jaf58"]
+[ext_resource type="Script" uid="uid://dwq70pobkf770" path="res://scripts/palette.gd" id="2_i24mf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_07kks"]
+shader = ExtResource("1_jaf58")
+shader_parameter/color_dark = Color(0.1, 0.1, 0.13, 1)
+shader_parameter/color_middle = Color(0.43, 0.43, 0.5, 1)
+shader_parameter/color_light = Color(1, 1, 1, 1)
+shader_parameter/dark_below = 0.33
+shader_parameter/light_above = 0.66
+
+[node name="PaletteFilter" type="CanvasLayer" unique_id=1606475036]
+layer = 100
+script = ExtResource("2_i24mf")
+
+[node name="Screen" type="ColorRect" parent="." unique_id=100807607]
+material = SubResource("ShaderMaterial_07kks")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

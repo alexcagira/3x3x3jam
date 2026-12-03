@@ -52,3 +52,5 @@ node_scene = ExtResource("8_conm7")
 
 [node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1626238223]
 stream = ExtResource("6_6sh32")
+volume_db = -24.0
+autoplay = true

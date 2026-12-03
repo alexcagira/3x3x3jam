@@ -68,17 +68,15 @@ func switch_character(new_character : PlayerCharacter):
 	if new_character.lost:
 		return # an enemy has this element
 	current = new_character
+	
+	Palette.use(current.element)
+	
 	for character in characters:
 		character.visible = (character == current)
 		
 	for character in characters:
 		character.visible = (character == current)
-		# Active orb bright, the others faded
-		if character == current:
-			character.ui_orb.modulate.a = 1.0
-		else:
-			character.ui_orb.modulate.a = 0.4
-
+		character.show_orb_lit(character == current)
 
 
 func hit_by_bullet(bullet):
