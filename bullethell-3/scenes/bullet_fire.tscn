@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://yup2x6f60upg"]
 
 [ext_resource type="Script" uid="uid://c5erc75opv8b8" path="res://scripts/bullet.gd" id="1_yqby7"]
-[ext_resource type="Texture2D" uid="uid://n71ytore4rhe" path="res://art/bullet-fire.png" id="2_yqby7"]
+[ext_resource type="Texture2D" uid="uid://8h0m38tiuxcd" path="res://art/FIREBALL.png" id="2_yqby7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
 radius = 7.0
@@ -14,6 +14,8 @@ element = "Fire"
 [node name="Sprite" type="Sprite2D" parent="." unique_id=783492551]
 scale = Vector2(0.5833333, 0.5833333)
 texture = ExtResource("2_yqby7")
+flip_h = true
+vframes = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1227295537]
 shape = SubResource("CircleShape2D_bhunq")

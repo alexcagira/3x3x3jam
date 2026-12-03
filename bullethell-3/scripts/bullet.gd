@@ -4,6 +4,7 @@ extends Area2D
 @export var owner_group : String
 @export var damage : int = 1
 @export_enum("None", "Air", "Fire", "Water") var element : String = "None"
+@onready var sprite : Sprite2D = $Sprite
 
 @onready var destroy_timer : Timer = $DestroyTimer
 
@@ -18,7 +19,7 @@ func _process(delta):
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	pass # Replace with function body.
+	_pick_random_look()
 
 # When in contact with an enemy.
 func _on_body_entered(body):
@@ -37,3 +38,8 @@ func _on_visibility_changed():
 	set_deferred("monitoring", visible)
 	if visible == true and destroy_timer:
 		destroy_timer.start()
+		_pick_random_look()
+		
+
+func _pick_random_look():
+	sprite.frame = randi() % (sprite.hframes * sprite.vframes)

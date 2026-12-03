@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cou4u2nxsceuh"]
 
 [ext_resource type="Script" uid="uid://c5erc75opv8b8" path="res://scripts/bullet.gd" id="1_y25gk"]
-[ext_resource type="Texture2D" uid="uid://bmcf7fikpb1o4" path="res://art/bullet.png" id="2_l5glv"]
+[ext_resource type="Texture2D" uid="uid://d1idbp58f16af" path="res://art/WATERGUN.png" id="2_y25gk"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
 radius = 7.0
@@ -13,7 +13,9 @@ element = "Water"
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=783492551]
 scale = Vector2(0.5833333, 0.5833333)
-texture = ExtResource("2_l5glv")
+texture = ExtResource("2_y25gk")
+flip_h = true
+vframes = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1227295537]
 shape = SubResource("CircleShape2D_bhunq")

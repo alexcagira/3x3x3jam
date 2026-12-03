@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ca2fye4ypmud8"]
 
 [ext_resource type="Script" uid="uid://c5erc75opv8b8" path="res://scripts/bullet.gd" id="1_t18iq"]
-[ext_resource type="Texture2D" uid="uid://ciljjj626gch7" path="res://art/bullet-air.png" id="2_t18iq"]
+[ext_resource type="Texture2D" uid="uid://dnj7j0avka76m" path="res://art/AIRBULLET.png" id="2_t18iq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
 radius = 7.0
@@ -14,6 +14,8 @@ element = "Air"
 [node name="Sprite" type="Sprite2D" parent="." unique_id=783492551]
 scale = Vector2(0.5833333, 0.5833333)
 texture = ExtResource("2_t18iq")
+flip_h = true
+vframes = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1227295537]
 shape = SubResource("CircleShape2D_bhunq")

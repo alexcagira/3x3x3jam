@@ -39,6 +39,7 @@ offset_right = 8.0
 offset_bottom = -36.0
 texture_under = ExtResource("3_c4w8v")
 texture_progress = ExtResource("4_xwavj")
+tint_under = Color(0.2509804, 0.2509804, 0.2509804, 1)
 script = ExtResource("5_nenq2")
 health = NodePath("../Health")
 

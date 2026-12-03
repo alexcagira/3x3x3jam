@@ -2,6 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://pbl4t4000xcs" path="res://art/healthorbfull.png" id="1_fgkus"]
 [ext_resource type="Script" uid="uid://yl3w4vfad55l" path="res://scripts/title_screen.gd" id="1_sa3yf"]
+[ext_resource type="FontFile" uid="uid://dmpoonspmqkbp" path="res://fonts/Pixelify_Sans/static/PixelifySans-Bold.ttf" id="2_s4lrb"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_s4lrb"]
+load_path = "res://.godot/imported/speaker.png-9bafff95320df8fafb1b4b34e7928d48.ctex"
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_sa3yf"]
 load_path = "res://.godot/imported/healthorbfull.png-6fc307e09d99d03dd615f0996e95a663.ctex"
@@ -36,55 +40,66 @@ color = Color(0.19076231, 0.19076234, 0.19076231, 1)
 [node name="Title" type="Label" parent="." unique_id=753734379]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 762.0
-offset_top = 205.0
-offset_right = 1238.0
-offset_bottom = 356.0
+offset_left = 727.0
+offset_top = 203.0
+offset_right = 1203.0
+offset_bottom = 354.0
+theme_override_fonts/font = ExtResource("2_s4lrb")
 theme_override_font_sizes/font_size = 110
 text = "MONK3X"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="MainMenu" type="VBoxContainer" parent="." unique_id=633725315]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 822.0
-offset_top = 405.0
-offset_right = -678.0
-offset_bottom = -427.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -124.0
+offset_right = 210.0
+offset_bottom = 124.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="StartButton" type="Button" parent="MainMenu" unique_id=653670534]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(420, 80)
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
+theme_override_fonts/font = ExtResource("2_s4lrb")
+theme_override_font_sizes/font_size = 42
 text = "Start"
 
 [node name="StoryButton" type="Button" parent="MainMenu" unique_id=1423283318]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(420, 80)
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
+theme_override_fonts/font = ExtResource("2_s4lrb")
+theme_override_font_sizes/font_size = 42
 text = "Story"
 
 [node name="HowToPlayButton" type="Button" parent="MainMenu" unique_id=1577518180]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(420, 80)
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
+theme_override_fonts/font = ExtResource("2_s4lrb")
+theme_override_font_sizes/font_size = 42
 text = "How to play (orbs)"
 
 [node name="AudioSettings" type="HBoxContainer" parent="." unique_id=528922207]
 layout_mode = 0
-offset_left = 1749.0
+offset_left = 1700.0
 offset_top = 10.0
-offset_right = 1904.0
+offset_right = 1900.0
 offset_bottom = 50.0
 
-[node name="Volume" type="Label" parent="AudioSettings" unique_id=606618903]
+[node name="TextureRect" type="TextureRect" parent="AudioSettings" unique_id=1807961773]
 layout_mode = 2
+texture = SubResource("CompressedTexture2D_s4lrb")
+expand_mode = 3
 
 [node name="VolumeSlider" type="HSlider" parent="AudioSettings" unique_id=432959045]
 unique_name_in_owner = true
@@ -114,19 +129,27 @@ theme_override_constants/separation = 24
 
 [node name="StoryTitle" type="Label" parent="StoryPanel/MarginContainer/VBoxContainer" unique_id=1442197842]
 layout_mode = 2
-theme_override_font_sizes/font_size = 56
+theme_override_fonts/font = ExtResource("2_s4lrb")
+theme_override_font_sizes/font_size = 82
 text = "STORY"
 horizontal_alignment = 1
 
 [node name="StoryText" type="Label" parent="StoryPanel/MarginContainer/VBoxContainer" unique_id=815980587]
 layout_mode = 2
-text = "This is the story for the game bla bla."
+theme_override_fonts/font = ExtResource("2_s4lrb")
+theme_override_font_sizes/font_size = 38
+text = "The island of Zoojira is home to a diverse array of sentient creatures. Protected by 4 deity's that keep the island secret from the outside world. The ape tribes work together to guard the sacred orbs known as the \"island hearts\", all 4 of which control one of the 4 elements. Simon our main protagonist is a member of the Simian tribe who protect the orb of fire. 
+
+Quakes begin disrupting the islands peace after an ominous storm that covered Zoojira. Animals from around the island began to start acting strange almost like they reverted to their base instincts, but worse...They more violent, as though possessed by a dark hunger.
+    The Simian tribes elder sends you on a quest after explaining the cause of the quakes are coming from the Earth sacred orb, which could only mean it was stolen from its alter. You \"Simon\" must find who stole the Earth orb and stop them. Before leaving the village he gifts you the orb of fire and instructs you to visit the other ape tribes of air and water along the way to ask for aid in the islands crisis of stopping the island creatures corruption and the orb thief. "
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="StoryBackButton" type="Button" parent="StoryPanel/MarginContainer/VBoxContainer" unique_id=411811226]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_s4lrb")
+theme_override_font_sizes/font_size = 42
 text = "Back"
 
 [node name="HowToPlayPanel" type="PanelContainer" parent="." unique_id=328547679]
@@ -151,7 +174,8 @@ theme_override_constants/separation = 24
 
 [node name="PlayTitle" type="Label" parent="HowToPlayPanel/MarginContainer/VBoxContainer" unique_id=536319333]
 layout_mode = 2
-theme_override_font_sizes/font_size = 56
+theme_override_fonts/font = ExtResource("2_s4lrb")
+theme_override_font_sizes/font_size = 82
 text = "HOW TO PLAY TITLE"
 horizontal_alignment = 1
 
@@ -172,6 +196,8 @@ stretch_mode = 5
 
 [node name="WaterTitle" type="Label" parent="HowToPlayPanel/MarginContainer/VBoxContainer/HowToPlayOrbs/WaterContainer" unique_id=824134688]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_s4lrb")
+theme_override_font_sizes/font_size = 42
 text = "WATER ORB"
 
 [node name="FireContainer" type="VBoxContainer" parent="HowToPlayPanel/MarginContainer/VBoxContainer/HowToPlayOrbs" unique_id=195417832]
@@ -187,6 +213,8 @@ stretch_mode = 5
 
 [node name="FireTitle" type="Label" parent="HowToPlayPanel/MarginContainer/VBoxContainer/HowToPlayOrbs/FireContainer" unique_id=2066279440]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_s4lrb")
+theme_override_font_sizes/font_size = 42
 text = "FIRE ORB"
 
 [node name="AirContainer" type="VBoxContainer" parent="HowToPlayPanel/MarginContainer/VBoxContainer/HowToPlayOrbs" unique_id=2061639777]
@@ -202,14 +230,20 @@ stretch_mode = 5
 
 [node name="AirTitle" type="Label" parent="HowToPlayPanel/MarginContainer/VBoxContainer/HowToPlayOrbs/AirContainer" unique_id=1234342146]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_s4lrb")
+theme_override_font_sizes/font_size = 42
 text = "AIR ORB"
 
 [node name="PlayText" type="Label" parent="HowToPlayPanel/MarginContainer/VBoxContainer" unique_id=1706066590]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_s4lrb")
+theme_override_font_sizes/font_size = 42
 text = "This is the rules for the game and orbs bla bla."
 autowrap_mode = 3
 
 [node name="PlayBackButton" type="Button" parent="HowToPlayPanel/MarginContainer/VBoxContainer" unique_id=1653340284]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_s4lrb")
+theme_override_font_sizes/font_size = 42
 text = "Back"
